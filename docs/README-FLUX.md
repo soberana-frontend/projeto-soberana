@@ -13,7 +13,7 @@ docs/
 
 ### `LEIA-ME.txt`
 Documentação histórica dos templates HTML estáticos que antecederam a migração para Next.js:
-- **soberana-template-v4-paleta-catolica.html** — Template com paleta institucional (azul, azul vivo, cinza, amarelo)
+- **soberana-template-v4-paleta-institucional.html** — Template com paleta institucional (azul, azul vivo, cinza, amarelo)
 - **soberana-template-v3.html** — Versão mais completa com fotos (azul-marinho e dourado)
 - **soberana-template-v2.html** — Mesmo layout v3, sem fotos
 - **soberana-template-moderno.html** — Template v1 (versão simples)

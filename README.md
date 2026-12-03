@@ -209,11 +209,3 @@ git push origin main
 | `NEXT_PUBLIC_GA_ID` | ID de medição do Google Analytics 4 | `G-XXXXXXXXXX` |
 
 Adicione essa variável em **Settings > Environment Variables** no painel da Vercel. O componente `<GoogleAnalytics>` só é renderizado quando a variável está definida, evitando erros em ambientes sem configuração.
-
-## Histórico de commits com referências removidas
-
-Os seguintes commits no histórico do git mencionam a instituição de origem da paleta. O histórico não foi reescrito, mas as referências foram removidas do código e documentação atuais:
-
-- `ac6ecb7` — style: header transparente com backdrop-blur estilo Católica
-- `5a4e201` — style: use lighter UCB blue #27348B for main background
-- `1c61fef` — style: update main background to UCB-inspired #202057
