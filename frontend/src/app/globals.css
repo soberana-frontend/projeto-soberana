@@ -188,19 +188,21 @@ main .eyebrow {
   flex-shrink: 0;
 }
 
+.logo picture {
+  display: block;
+}
+
+/* Logo do topo: ocupa quase toda a altura do header, nos dois temas */
 .logo-img {
-  height: clamp(2.5rem, calc(var(--header-h) - 1.5rem), 5rem);
+  height: calc(var(--header-h) - 0.75rem);
   width: auto;
   flex-shrink: 0;
 }
 
-/* Tema claro: logo maior para compensar contraste visual */
-:root[data-theme="light"] .logo-img {
-  height: clamp(3rem, calc(var(--header-h) - 0.75rem), 6.5rem);
-}
-
-footer .logo-img {
-  height: clamp(3rem, 5vw, 4.5rem);
+/* Rodapé: logo completo e grande o bastante para ler "Segurança e Vigilância" */
+footer .logo-img,
+:root[data-theme] footer .logo-img {
+  height: clamp(7rem, 12vw, 10rem);
 }
 
 .hd-actions {

@@ -76,7 +76,7 @@ export default function Header() {
 	return (
 		<header className={`hd${scrolled ? ' scrolled' : ''}`}>
 			<a className="logo" href="/" aria-label="Soberana – início">
-				<Logo />
+				<Logo responsive />
 			</a>
 
 			<nav id="nav" className={menuOpen ? 'open' : ''} onClick={handleNavClick}>
