@@ -1,7 +1,10 @@
 export default function Hero() {
 	return (
 		<section className="hero">
-			{/* Background is a brand gradient (see .hero::after). Replace with a real Soberana photo or video when available. */}
+			{/* Demo video. The brand gradient on .hero shows while it loads. */}
+			<video className="hero-video" autoPlay loop muted playsInline>
+				<source src="/hero-video.mp4" type="video/mp4" />
+			</video>
 			<div className="w">
 				<div>
 					<p className="eyebrow">Segurança patrimonial no DF</p>
