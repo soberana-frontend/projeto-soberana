@@ -153,7 +153,7 @@ main .eyebrow {
   align-items: center;
   justify-content: space-between;
   height: var(--header-h);
-  padding: 0.75rem 24px;
+  padding: 0.5rem 24px;
   width: 100%;
   transition: background 0.3s ease, box-shadow 0.3s ease;
 }
@@ -194,15 +194,17 @@ main .eyebrow {
 
 /* Logo do topo: ocupa quase toda a altura do header, nos dois temas */
 .logo-img {
-  height: calc(var(--header-h) - 0.75rem);
+  height: calc(var(--header-h) - 1rem);
   width: auto;
+  max-width: none;
+  object-fit: contain;
   flex-shrink: 0;
 }
 
 /* Rodapé: logo completo e grande o bastante para ler "Segurança e Vigilância" */
 footer .logo-img,
 :root[data-theme] footer .logo-img {
-  height: clamp(7rem, 12vw, 10rem);
+  height: clamp(8rem, 14vw, 11rem);
 }
 
 .hd-actions {
