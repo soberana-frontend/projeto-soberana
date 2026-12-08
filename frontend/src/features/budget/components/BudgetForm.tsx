@@ -226,6 +226,12 @@ export default function BudgetForm() {
 				>
 					{status === 'submitting' ? 'Enviando...' : 'Solicitar orçamento'}
 				</button>
+				<p style={{ fontSize: '0.85rem', textAlign: 'center', marginTop: '0.75rem', color: 'var(--mut)' }}>
+					Seus dados são protegidos de acordo com a LGPD.{' '}
+					<a href="/lgpd" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--acc)', textDecoration: 'underline' }}>
+						Saiba como
+					</a>
+				</p>
 			</div>
 
 			<div style={{ marginTop: '2rem', textAlign: 'center', color: 'var(--mut)' }}>

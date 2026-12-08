@@ -24,7 +24,7 @@ const INSTITUTIONAL_LINKS: FooterLink[] = [
 	{ href: '/premios', label: 'Prêmios e parceiros' },
 	{ href: '#', label: 'Ouvidoria' },
 	{ href: '#', label: 'Canal de conduta ética' },
-	{ href: '#', label: 'Proteção de dados (LGPD)' },
+	{ href: '/lgpd', label: 'Proteção de dados (LGPD)' },
 	{ href: '/trabalhe-conosco', label: 'Trabalhe conosco' },
 ];
 

@@ -281,6 +281,12 @@ export default function JobForm() {
 				>
 					{status === 'submitting' ? 'Enviando...' : 'Enviar candidatura'}
 				</button>
+				<p style={{ fontSize: '0.85rem', textAlign: 'center', marginTop: '0.75rem', color: 'var(--mut)' }}>
+					Seus dados são protegidos de acordo com a LGPD.{' '}
+					<a href="/lgpd" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--acc)', textDecoration: 'underline' }}>
+						Saiba como
+					</a>
+				</p>
 			</div>
 		</form>
 	);
