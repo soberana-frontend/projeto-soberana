@@ -7,6 +7,7 @@ import { ServicesModule } from './services/services.module.js';
 import { SegmentsModule } from './segments/segments.module.js';
 import { NewsModule } from './news/news.module.js';
 import { BudgetModule } from './budget/budget.module.js';
+import { JobApplicationsModule } from './job-applications/job-applications.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 
@@ -22,6 +23,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
     SegmentsModule,
     NewsModule,
     BudgetModule,
+    JobApplicationsModule,
   ],
   controllers: [AppController],
   providers: [

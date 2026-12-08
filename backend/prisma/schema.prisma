@@ -47,3 +47,13 @@ model User {
   password String
   role     String @default("admin")
 }
+model JobApplication {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String
+  position  String
+  message   String?
+  status    String   @default("new")
+  createdAt DateTime @default(now())
+}
