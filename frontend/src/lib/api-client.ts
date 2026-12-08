@@ -1,4 +1,4 @@
-import type { ServiceItem, SegmentItem, NewsItem, CreateBudgetDto, BudgetRequest } from './types';
+import type { ServiceItem, SegmentItem, NewsItem, CreateBudgetDto, BudgetRequest, CreateJobApplicationDto, JobApplication } from './types';
 
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333/api';
 
@@ -101,6 +101,13 @@ export async function getNews(): Promise<NewsItem[]> {
 
 export async function submitBudget(data: CreateBudgetDto): Promise<BudgetRequest> {
 	return fetchApi<BudgetRequest>('/budget', {
+		method: 'POST',
+		body: JSON.stringify(data),
+	});
+}
+
+export async function submitJobApplication(data: CreateJobApplicationDto): Promise<JobApplication> {
+	return fetchApi<JobApplication>('/job-applications', {
 		method: 'POST',
 		body: JSON.stringify(data),
 	});

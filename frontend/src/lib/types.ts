@@ -44,3 +44,18 @@ export interface BudgetRequest extends CreateBudgetDto {
   createdAt: string;
   status: 'new' | 'contacted' | 'closed';
 }
+
+// --- Job applications ---
+export interface CreateJobApplicationDto {
+  name: string;
+  email: string;
+  phone: string;
+  position: string;
+  message?: string;
+}
+
+export interface JobApplication extends CreateJobApplicationDto {
+  id: number;
+  createdAt: string;
+  status: string;
+}

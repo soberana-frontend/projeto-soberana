@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { submitJobApplication } from '@/lib/api-client';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -43,8 +44,6 @@ const inputStyle = {
 
 export default function JobForm() {
 	const [formData, setFormData] = useState<JobFormData>(INITIAL_FORM);
-	const [resumeFile, setResumeFile] = useState<File | null>(null);
-	const [resumeError, setResumeError] = useState('');
 	const [status, setStatus] = useState<SubmitStatus>('idle');
 	const [errorMessage, setErrorMessage] = useState('');
 
@@ -53,48 +52,21 @@ export default function JobForm() {
 		setFormData((prev) => ({ ...prev, [name]: value }));
 	};
 
-	const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-		const file = e.target.files?.[0];
-		setResumeError('');
-		setResumeFile(null);
-
-		if (!file) return;
-
-		const allowedTypes = [
-			'application/pdf',
-			'application/msword',
-			'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
-		];
-		const maxSize = 5 * 1024 * 1024; // 5MB
-
-		if (!allowedTypes.includes(file.type)) {
-			setResumeError('Formato não aceito. Envie apenas PDF ou DOC/DOCX.');
-			return;
-		}
-
-		if (file.size > maxSize) {
-			setResumeError('Arquivo muito grande. Limite de 5MB.');
-			return;
-		}
-
-		setResumeFile(file);
-	};
-
 	const handleSubmit = async (e: FormEvent) => {
 		e.preventDefault();
 		setStatus('submitting');
 		setErrorMessage('');
 
 		try {
-			// TODO: Implementar submitJobApplication() no api-client.ts quando o backend tiver suporte a upload
-			// Por enquanto, simula envio sem arquivo para validar o fluxo do formulário
-			await new Promise((resolve) => setTimeout(resolve, 1500));
-
-			// Simulação de sucesso — remover quando backend estiver configurado
-			void resumeFile;
+			await submitJobApplication({
+				name: formData.name,
+				email: formData.email,
+				phone: formData.phone,
+				position: formData.position,
+				message: formData.message || undefined,
+			});
 			setStatus('success');
 			setFormData(INITIAL_FORM);
-			setResumeFile(null);
 		} catch {
 			setStatus('error');
 			setErrorMessage('Erro ao enviar candidatura. Tente novamente ou entre em contato por telefone.');
@@ -188,62 +160,14 @@ export default function JobForm() {
 					</select>
 				</div>
 
-				{/* Upload de currículo */}
-				<div>
-					<label htmlFor="resume" style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--tx)', fontWeight: '500' }}>
-						Currículo (PDF ou DOC/DOCX, máx. 5MB)
-					</label>
-					<label
-						htmlFor="resume"
-						style={{
-							display: 'flex',
-							alignItems: 'center',
-							gap: '0.75rem',
-							width: '100%',
-							padding: '0.75rem',
-							borderRadius: '6px',
-							border: '1px dashed var(--line)',
-							background: 'var(--bg)',
-							color: 'var(--tx)',
-							fontSize: '0.95rem',
-							cursor: 'pointer',
-							position: 'relative',
-							minHeight: '48px',
-							transition: 'border-color 0.2s ease',
-						}}
-					>
-						<input
-							type="file"
-							id="resume"
-							name="resume"
-							accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-							onChange={handleFileChange}
-							style={{
-								position: 'absolute',
-								inset: 0,
-								width: '100%',
-								height: '100%',
-								opacity: 0,
-								cursor: 'pointer',
-							}}
-						/>
-						<span style={{ flexShrink: 0, fontSize: '1.25rem' }} aria-hidden="true">📄</span>
-						<span style={{ overflowWrap: 'break-word', wordBreak: 'break-word' }}>
-							{resumeFile ? resumeFile.name : 'Toque para selecionar o currículo'}
-						</span>
-					</label>
-					{resumeError && (
-						<p style={{ color: '#ef4444', fontSize: '0.85rem', marginTop: '0.35rem', overflowWrap: 'break-word' }}>{resumeError}</p>
-					)}
-					{resumeFile && !resumeError && (
-						<p style={{ color: 'var(--gold)', fontSize: '0.85rem', marginTop: '0.35rem', overflowWrap: 'break-word', wordBreak: 'break-word' }}>
-							✓ {(resumeFile.size / 1024).toFixed(0)} KB
-						</p>
-					)}
-					<p style={{ color: 'var(--mut)', fontSize: '0.8rem', marginTop: '0.35rem', fontStyle: 'italic' }}>
-						⚠️ O upload de currículo será ativado após configuração do backend. Sua candidatura será enviada mesmo sem arquivo por enquanto.
-					</p>
-				</div>
+				{/* Currículo: o envio de arquivo precisa de um serviço de armazenamento (ainda não configurado) */}
+				<p style={{ color: 'var(--mut)', fontSize: '0.95rem', lineHeight: 1.6 }}>
+					Se quiser, envie também o seu currículo para{' '}
+					<a href="mailto:contato@soberanaseguranca.com.br" style={{ color: 'var(--acc)', textDecoration: 'underline' }}>
+						contato@soberanaseguranca.com.br
+					</a>
+					, com o seu nome no assunto.
+				</p>
 
 				{/* Mensagem/observações */}
 				<div>
