@@ -60,6 +60,27 @@ interface ServicesCarouselProps {
 	services: ServiceItem[];
 }
 
+// Service values accepted by the budget form (see BudgetForm serviceType options)
+const BUDGET_SERVICE_BY_KEYWORD: Record<string, string> = {
+	vigilancia: 'vigilancia',
+	portaria: 'portaria',
+	monitoramento: 'monitoramento',
+	escolta: 'escolta',
+	eventos: 'eventos',
+	seguranca: 'seguranca-pessoal',
+};
+
+/** Link to the budget form with the service already selected. */
+function budgetHref(title: string): string {
+	const keyword = title
+		.normalize('NFD')
+		.replace(/[\u0300-\u036f]/g, '')
+		.toLowerCase()
+		.split(/\s+/)[0];
+	const value = BUDGET_SERVICE_BY_KEYWORD[keyword];
+	return value ? `/orcamento?servico=${value}` : '/orcamento';
+}
+
 export default function ServicesCarousel({ services }: ServicesCarouselProps) {
 	const ringRef = useRef<HTMLDivElement>(null);
 
@@ -197,11 +218,11 @@ export default function ServicesCarousel({ services }: ServicesCarouselProps) {
 			<div className="carousel-scene" id="cScene">
 				<div className="carousel-ring" id="cRing" ref={ringRef}>
 					{services.map((svc) => (
-						<a key={svc.id} className="c-face" href="#" data-i={svc.id}>
+						<a key={svc.id} className="c-face" href={budgetHref(svc.title)} data-i={svc.id}>
 							<svg viewBox="0 0 24 24" aria-hidden="true">{ICON_PATHS[svc.icon] || ICON_PATHS.shield}</svg>
 							<h3>{svc.title}</h3>
 							<p>{svc.description}</p>
-							<i>Saiba mais →</i>
+							<i>Pedir orçamento →</i>
 						</a>
 					))}
 				</div>
@@ -211,7 +232,7 @@ export default function ServicesCarousel({ services }: ServicesCarouselProps) {
 			{/* Grid desktop com conteúdo rico */}
 			<div className="service-grid">
 				{services.map((svc) => (
-					<a key={svc.id} className="c-face" href="#">
+					<a key={svc.id} className="c-face" href={budgetHref(svc.title)}>
 						<div className="c-face-top">
 							<svg viewBox="0 0 24 24" aria-hidden="true">{ICON_PATHS[svc.icon] || ICON_PATHS.shield}</svg>
 							{svc.badge && <span className="c-badge">{svc.badge}</span>}

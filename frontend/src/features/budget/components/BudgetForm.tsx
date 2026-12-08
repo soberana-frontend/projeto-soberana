@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type ChangeEvent, type FormEvent } from 'react';
+import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { submitBudget } from '@/lib/api-client';
 import type { CreateBudgetDto } from '@/lib/types';
 
@@ -15,10 +15,20 @@ const INITIAL_FORM: CreateBudgetDto = {
 	message: '',
 };
 
+const SERVICE_VALUES = ['vigilancia', 'portaria', 'monitoramento', 'escolta', 'eventos', 'seguranca-pessoal'];
+
 export default function BudgetForm() {
 	const [formData, setFormData] = useState<CreateBudgetDto>(INITIAL_FORM);
 	const [status, setStatus] = useState<SubmitStatus>('idle');
 	const [errorMessage, setErrorMessage] = useState('');
+
+	// Preselect the service when coming from a service card (/orcamento?servico=...)
+	useEffect(() => {
+		const servico = new URLSearchParams(window.location.search).get('servico');
+		if (servico && SERVICE_VALUES.includes(servico)) {
+			setFormData((prev) => ({ ...prev, serviceType: servico }));
+		}
+	}, []);
 
 	const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
 		const { name, value } = e.target;
