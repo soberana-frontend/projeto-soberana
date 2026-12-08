@@ -1,5 +1,6 @@
 import { connection } from 'next/server';
 import Logo from './Logo';
+import { SHOW_NEWS } from '@/lib/content-flags';
 
 interface FooterLink {
 	href: string;
@@ -16,7 +17,7 @@ interface SocialLink {
 const QUICK_LINKS: FooterLink[] = [
 	{ href: '/#servicos', label: 'Serviços' },
 	{ href: '/#segmentos', label: 'Para quem atuamos' },
-	{ href: '/#noticias', label: 'Notícias' },
+	...(SHOW_NEWS ? [{ href: '/#noticias', label: 'Notícias' }] : []),
 	{ href: '/orcamento', label: 'Solicitar orçamento' },
 ];
 
@@ -99,7 +100,6 @@ export default async function Footer() {
 				</div>
 				<div className="fb">
 					<span>© {year} Soberana Segurança e Vigilância. CNPJ: 01.066.493/0001-25</span>
-					<span>Desenvolvido por [inserir] · Fotos ilustrativas, apenas para demonstração de layout</span>
 				</div>
 			</div>
 		</footer>

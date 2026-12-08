@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import Logo from './Logo';
+import { SHOW_LEADERSHIP, SHOW_NEWS } from '@/lib/content-flags';
 
 interface NavItem {
 	href: string;
@@ -11,15 +12,15 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
 	{ href: '/#servicos', label: 'Serviços' },
 	{ href: '/#segmentos', label: 'Para quem atuamos' },
-	{ href: '/#noticias', label: 'Notícias' },
+	...(SHOW_NEWS ? [{ href: '/#noticias', label: 'Notícias' }] : []),
 ];
 
 const INSTITUTIONAL_LINKS: NavItem[] = [
 	{ href: '/institucional', label: 'Nossa história' },
 	{ href: '/premios', label: 'Prêmios e certificações' },
 	{ href: '/parceiros', label: 'Parceiros' },
-	{ href: '#equipe', label: 'Nossa equipe' },
-	{ href: '#institucional', label: 'Liderança' },
+	{ href: '/#equipe', label: 'Nossa equipe' },
+	...(SHOW_LEADERSHIP ? [{ href: '/#institucional', label: 'Liderança' }] : []),
 ];
 
 export default function Header() {

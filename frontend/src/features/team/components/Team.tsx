@@ -11,7 +11,6 @@ export default function Team() {
 				<div style={{ flex: 1 }}>
 					<p className="eyebrow">Nossa equipe</p>
 					<h2>Profissionais preparados para cada turno</h2>
-					<p className="sub2">Textos de exemplo: ajuste ao que a Soberana realmente oferece.</p>
 					<ul className="ck">
 						{CHECKLIST.map((item) => (
 							<li key={item}>{item}</li>
