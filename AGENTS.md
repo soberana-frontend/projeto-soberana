@@ -16,8 +16,11 @@ Monorepo com duas aplicações independentes:
 - `.env.example` na raiz lista as variáveis.
 - `docs/` guarda material de apoio do projeto.
 
-Módulos do backend em `backend/src/`: `auth/`, `budget/`, `news/`, `segments/`, `services/`,
-`common/`, `prisma/`. Schema em `backend/prisma/schema.prisma`, migrações em
+Módulos do backend em `backend/src/`: `auth/`, `budget/`, `job-applications/`, `news/`,
+`segments/`, `services/`, `common/`, `prisma/`. O navegador chama a API por `/api` no próprio
+site (repasse em `frontend/next.config.mjs` para `BACKEND_URL`); use `getApiBase()` de
+`frontend/src/lib/api-base.ts` e, no painel, `adminFetch()` de `frontend/src/lib/admin-api.ts`.
+Schema em `backend/prisma/schema.prisma`, migrações em
 `backend/prisma/migrations/`.
 
 ## 2. A documentação da versão vence a sua memória
