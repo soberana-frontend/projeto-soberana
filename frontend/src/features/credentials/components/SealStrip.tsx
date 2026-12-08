@@ -8,14 +8,6 @@ interface Seal {
 // Only credentials the site already states (see /premios and the credential cards)
 const SEALS: Seal[] = [
 	{ title: 'Polícia Federal', detail: 'Empresa autorizada' },
-	{ title: 'ISO 9001', detail: 'Gestão da qualidade' },
-	{
-		title: 'FENAVIST',
-		detail: 'Certificada em 2006 e 2011',
-		// Source: fenavist.org.br (official site), downloaded 2026-12-08
-		logo: { light: '/selos/fenavist-claro.png', dark: '/selos/fenavist-escuro.png', alt: 'Fenavist' },
-	},
-	{ title: 'Maiores Empresas do DF', detail: 'Ranking 2011 e 2012' },
 	{ title: 'Organismos internacionais', detail: 'Experiência em operações' },
 ];
 
