@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { adminFetch } from '@/lib/admin-api';
 
 interface ServiceItem {
 	id: number;
@@ -17,11 +18,9 @@ export default function AdminServicesPage() {
 	const [form, setForm] = useState({ title: '', description: '', icon: 'shield' });
 	const [editingId, setEditingId] = useState<number | null>(null);
 
-	const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333/api';
-
 	const fetchServices = async () => {
 		try {
-			const res = await fetch(`${API_URL}/services`, { credentials: 'include' });
+			const res = await adminFetch(`/services`, { credentials: 'include' });
 			if (res.ok) setServices(await res.json());
 		} catch (err) { console.error(err); }
 		finally { setLoading(false); }
@@ -31,10 +30,10 @@ export default function AdminServicesPage() {
 		e.preventDefault();
 
 		const method = editingId ? 'PUT' : 'POST';
-		const url = `${API_URL}/services${editingId ? `/${editingId}` : ''}`;
+		const url = `/services${editingId ? `/${editingId}` : ''}`;
 
 		try {
-			const res = await fetch(url, {
+			const res = await adminFetch(url, {
 				method,
 				credentials: 'include',
 				headers: { 'Content-Type': 'application/json' },
@@ -56,7 +55,7 @@ export default function AdminServicesPage() {
 	const handleDelete = async (id: number) => {
 		if (!confirm('Tem certeza que deseja excluir este serviço?')) return;
 		try {
-			const res = await fetch(`${API_URL}/services/${id}`, {
+			const res = await adminFetch(`/services/${id}`, {
 				method: 'DELETE',
 				credentials: 'include',
 			});

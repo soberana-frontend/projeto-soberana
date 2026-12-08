@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import Link from 'next/link';
+import { logout } from '@/lib/admin-api';
 
 const NAV_ITEMS = [
 	{ href: '/admin/budgets', label: 'Orçamentos' },
@@ -10,21 +10,11 @@ const NAV_ITEMS = [
 	{ href: '/admin/services', label: 'Serviços' },
 ];
 
+// Access control lives in src/proxy.ts (the session cookie is HttpOnly, so it can't be read here)
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-	const router = useRouter();
 	const pathname = usePathname();
-	const [isAuth, setIsAuth] = useState(false);
 
-	useEffect(() => {
- const token = document.cookie.split('; ').find(row => row.startsWith('token='));
- if (!token && pathname !== '/admin/login') {
- router.push('/admin/login');
- } else {
- setIsAuth(true);
- }
-	}, [pathname, router]);
-
-	if (!isAuth) return null;
+	if (pathname === '/admin/login') return <>{children}</>;
 
 	return (
  <div style={{ display: 'flex', minHeight: '100vh' }}>
@@ -52,10 +42,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
  </ul>
  </nav>
  <button
- onClick={() => {
- document.cookie = 'token=; path=/; max-age=0';
- router.push('/admin/login');
- }}
+ onClick={logout}
  style={{ marginTop: '2rem', width: '100%', padding: '0.5rem', background: 'transparent', border: '1px solid var(--line)', borderRadius: '6px', color: 'var(--mut)', cursor: 'pointer' }}
  >
  Sair do Painel

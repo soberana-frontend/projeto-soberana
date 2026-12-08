@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { adminFetch } from '@/lib/admin-api';
 
 interface Budget {
 	id: number;
@@ -21,7 +22,7 @@ export default function AdminBudgetsPage() {
 
 	const fetchBudgets = async () => {
 		try {
-			const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333/api'}/budget`, {
+			const res = await adminFetch(`/budget`, {
 				credentials: 'include',
 			});
  if (res.ok) {
@@ -39,7 +40,7 @@ export default function AdminBudgetsPage() {
 
 	const updateStatus = async (id: number, newStatus: string) => {
 		try {
-			const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333/api'}/budget/${id}`, {
+			const res = await adminFetch(`/budget/${id}`, {
 				method: 'PATCH',
 				credentials: 'include',
 				headers: {

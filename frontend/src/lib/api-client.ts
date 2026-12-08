@@ -1,6 +1,6 @@
+import { getApiBase } from './api-base';
 import type { ServiceItem, SegmentItem, NewsItem, CreateBudgetDto, BudgetRequest, CreateJobApplicationDto, JobApplication } from './types';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333/api';
 
 const FALLBACK_SERVICES: ServiceItem[] = [
 	{
@@ -76,12 +76,12 @@ export class ApiError extends Error {
 async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
 	let res: Response;
 	try {
-		res = await fetch(`${API_BASE}${endpoint}`, {
+		res = await fetch(`${getApiBase()}${endpoint}`, {
 			headers: { 'Content-Type': 'application/json' },
 			...options,
 		});
 	} catch {
-		throw new ApiError(`Could not reach the API at ${API_BASE}`, 0);
+		throw new ApiError('Could not reach the API', 0);
 	}
 
 	if (!res.ok) {

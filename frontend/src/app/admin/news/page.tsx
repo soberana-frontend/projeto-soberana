@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { adminFetch } from '@/lib/admin-api';
 
 interface NewsItem {
 	id: number;
@@ -16,11 +17,9 @@ export default function AdminNewsPage() {
 	const [form, setForm] = useState({ title: '', summary: '', date: '', featured: false });
 	const [editingId, setEditingId] = useState<number | null>(null);
 
-	const API_URL = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333/api';
-
 	const fetchNews = async () => {
 		try {
-			const res = await fetch(`${API_URL}/news`, { credentials: 'include' });
+			const res = await adminFetch(`/news`, { credentials: 'include' });
 			if (res.ok) setNews(await res.json());
 		} catch (err) { console.error(err); }
 		finally { setLoading(false); }
@@ -30,10 +29,10 @@ export default function AdminNewsPage() {
 		e.preventDefault();
 
 		const method = editingId ? 'PUT' : 'POST';
-		const url = `${API_URL}/news${editingId ? `/${editingId}` : ''}`;
+		const url = `/news${editingId ? `/${editingId}` : ''}`;
 
 		try {
-			const res = await fetch(url, {
+			const res = await adminFetch(url, {
 				method,
 				credentials: 'include',
 				headers: { 'Content-Type': 'application/json' },
@@ -55,7 +54,7 @@ export default function AdminNewsPage() {
 	const handleDelete = async (id: number) => {
 		if (!confirm('Tem certeza que deseja excluir esta notícia?')) return;
 		try {
-			const res = await fetch(`${API_URL}/news/${id}`, {
+			const res = await adminFetch(`/news/${id}`, {
 				method: 'DELETE',
 				credentials: 'include',
 			});
