@@ -21,7 +21,7 @@ const QUICK_LINKS: FooterLink[] = [
 ];
 
 const INSTITUTIONAL_LINKS: FooterLink[] = [
-	{ href: '#', label: 'Prêmios e parceiros' },
+	{ href: '/premios', label: 'Prêmios e parceiros' },
 	{ href: '#', label: 'Ouvidoria' },
 	{ href: '#', label: 'Canal de conduta ética' },
 	{ href: '#', label: 'Proteção de dados (LGPD)' },

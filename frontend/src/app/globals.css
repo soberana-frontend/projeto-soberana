@@ -101,8 +101,12 @@ body {
 
 a {
   color: inherit;
-  word-break: break-word;
   text-decoration: none;
+}
+
+/* Só o e-mail do rodapé pode quebrar em qualquer ponto */
+footer a[href^="mailto:"] {
+  overflow-wrap: anywhere;
 }
 
 img, svg, video {
@@ -155,7 +159,7 @@ main .eyebrow {
 }
 
 /* CTA desktop: oculto em mobile/tablet */
-.hd-cta-desktop {
+.hd .hd-cta-desktop {
   display: none;
 }
 
@@ -181,7 +185,7 @@ main .eyebrow {
 .logo {
   display: flex;
   align-items: center;
-  min-width: 0;
+  flex-shrink: 0;
 }
 
 .logo-img {
@@ -322,12 +326,12 @@ nav summary:hover {
   justify-content: center;
   background: var(--gold);
   color: var(--brand);
+  font: inherit;
   font-weight: 800;
   padding: 0.85rem 1.5rem;
   min-height: 44px;
   border-radius: 0.6rem;
   border: 0;
-  font: inherit;
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   white-space: nowrap;
@@ -744,6 +748,11 @@ h1 em {
 
 .cred-card--clickable:focus-visible {
   box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+:root[data-theme="dark"] .cred-card h3,
+:root[data-theme="dark"] .cred-card-link {
+  color: var(--acc);
 }
 
 .cred-card-link {
@@ -1760,6 +1769,10 @@ h2 {
   padding: 3rem 0;
 }
 
+.soc h2 {
+  color: #fff;
+}
+
 .soc .w {
   display: grid;
   gap: 1.5rem;
@@ -1854,6 +1867,13 @@ footer {
   color: #8890b0;
 }
 
+/* Formulários sobre card escuro: texto claro nos dois temas */
+.form-dark {
+  --tx: #eef1fa;
+  --mut: #b8c3e5;
+  color: #eef1fa;
+}
+
 /* --- WhatsApp flutuante --- */
 .wa {
   position: fixed;
@@ -1870,6 +1890,20 @@ footer {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+}
+
+/* Celular e tablet: botão menor e espaço no fim do rodapé para não cobrir texto */
+@media (max-width: 1023px) {
+  .wa {
+    bottom: 0.75rem;
+    right: 0.75rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+  }
+
+  body footer {
+    padding-bottom: 4.5rem;
+  }
 }
 
 /* --- Checklist --- */
@@ -1999,7 +2033,61 @@ footer {
     align-items: center;
   }
 
-  /* Nav inline em tablet (sem grid 3 colunas ainda) */
+  .hero {
+    padding: 0 0 clamp(2rem, 5vw, 4rem);
+  }
+
+  .hero .w {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+  }
+
+  .stats {
+    margin-top: 0;
+  }
+
+  section {
+    padding: 4.25rem 0;
+  }
+
+  .news {
+    grid-template-columns: 1.4fr 1fr 1fr;
+  }
+
+  .nw.big {
+    grid-column: auto;
+  }
+
+  footer {
+    padding: 4.25rem 0 0;
+  }
+
+  .fg {
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  }
+}
+
+/* 4b. Desktop (a partir de 1024px) — Header em grid de 3 colunas */
+@media (min-width: 1024px) {
+  .hd {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+  }
+
+  .logo {
+    justify-self: start;
+  }
+
+  nav {
+    justify-self: center;
+  }
+
+  .hd-actions {
+    justify-self: end;
+  }
+
+  /* Nav na linha só a partir de 1024px, junto com o fim do ☰ */
   nav {
     display: block;
     position: static;
@@ -2055,67 +2143,13 @@ footer {
     display: inline-flex;
   }
 
-  .hero {
-    padding: 0 0 clamp(2rem, 5vw, 4rem);
-  }
-
-  .hero .w {
-    grid-template-columns: 1.15fr 0.85fr;
-    gap: 2rem;
-  }
-
-  .stats {
-    margin-top: 0;
-  }
-
-  section {
-    padding: 4.25rem 0;
-  }
-
-  .news {
-    grid-template-columns: 1.4fr 1fr 1fr;
-  }
-
-  .nw.big {
-    grid-column: auto;
-  }
-
-  footer {
-    padding: 4.25rem 0 0;
-  }
-
-  .fg {
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-  }
-}
-
-/* 4b. Desktop (a partir de 1024px) — Header em grid de 3 colunas */
-@media (min-width: 1024px) {
-  .hd {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-  }
-
-  .logo {
-    justify-self: start;
-  }
-
-  nav {
-    justify-self: center;
-  }
-
-  .hd-actions {
-    justify-self: end;
-  }
-
   /* Esconder burger no desktop */
   .burger {
     display: none;
   }
 
   /* Mostrar CTA desktop e divisor */
-  .hd-cta-desktop {
+  .hd .hd-cta-desktop {
     display: inline-flex;
   }
 

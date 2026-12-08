@@ -55,7 +55,7 @@ export default function BudgetForm() {
 	}
 
 	return (
-		<form onSubmit={handleSubmit} style={{ background: 'var(--surf)', padding: '2rem', borderRadius: '12px' }}>
+		<form className="form-dark" onSubmit={handleSubmit} style={{ background: 'var(--surf)', padding: '2rem', borderRadius: '12px' }}>
 			<div style={{ display: 'grid', gap: '1.5rem' }}>
 				<div>
 					<label htmlFor="name" style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--tx)', fontWeight: '500' }}>

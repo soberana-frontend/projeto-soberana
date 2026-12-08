@@ -116,7 +116,7 @@ export default function JobForm() {
 	}
 
 	return (
-		<form onSubmit={handleSubmit} style={{ background: 'var(--surf)', padding: '2rem', borderRadius: '12px' }}>
+		<form className="form-dark" onSubmit={handleSubmit} style={{ background: 'var(--surf)', padding: '2rem', borderRadius: '12px' }}>
 			<div style={{ display: 'grid', gap: '1.5rem' }}>
 				{/* Nome completo */}
 				<div>

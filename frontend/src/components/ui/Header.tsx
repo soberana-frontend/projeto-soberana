@@ -60,14 +60,14 @@ export default function Header() {
 
 	// Dropdown "Institucional" abre ao passar o mouse (desktop)
 	const handleDetailsMouseEnter = () => {
-		if (window.matchMedia('(min-width: 768px)').matches) {
+		if (window.matchMedia('(min-width: 1024px)').matches) {
 			const details = document.querySelector('nav details');
 			details?.setAttribute('open', '');
 		}
 	};
 
 	const handleDetailsMouseLeave = () => {
-		if (window.matchMedia('(min-width: 768px)').matches) {
+		if (window.matchMedia('(min-width: 1024px)').matches) {
 			const details = document.querySelector('nav details');
 			details?.removeAttribute('open');
 		}
