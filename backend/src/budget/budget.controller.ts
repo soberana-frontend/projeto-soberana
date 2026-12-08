@@ -1,18 +1,34 @@
-import { Controller, Get, Post, Body } from '@nestjs/common';
+import { Controller, Get, Post, Patch, Param, Body, Query, UseGuards } from '@nestjs/common';
+import { Throttle } from '@nestjs/throttler';
 import { BudgetService } from './budget.service.js';
 import { CreateBudgetDto } from './budget.dto.js';
+import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 
 @Controller('budget')
 export class BudgetController {
- constructor(private readonly budgetService: BudgetService) {}
+	constructor(private readonly budgetService: BudgetService) {}
 
- @Post()
- create(@Body() dto: CreateBudgetDto) {
- return this.budgetService.create(dto);
- }
+	@Throttle({ default: { ttl: 60000, limit: 3 } })
+	@Post()
+	create(@Body() dto: CreateBudgetDto) {
+		return this.budgetService.create(dto);
+	}
 
- @Get()
- findAll() {
- return this.budgetService.findAll();
- }
+	@UseGuards(JwtAuthGuard)
+	@Get()
+	findAll(
+		@Query('take') take?: string,
+		@Query('skip') skip?: string,
+	) {
+		return this.budgetService.findAll(
+			take ? parseInt(take, 10) : undefined,
+			skip ? parseInt(skip, 10) : undefined,
+		);
+	}
+
+	@UseGuards(JwtAuthGuard)
+	@Patch(':id')
+	updateStatus(@Param('id') id: string, @Body('status') status: string) {
+		return this.budgetService.updateStatus(+id, status);
+	}
 }

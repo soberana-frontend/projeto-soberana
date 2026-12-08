@@ -12,7 +12,7 @@ async function main() {
 	if (!adminPassword) {
 		throw new Error('ADMIN_PASSWORD não definida nas variáveis de ambiente. Defina uma senha forte antes de rodar o seed.');
 	}
-	const hashedPassword = await bcrypt.hash(adminPassword, 10);
+	const hashedPassword = await bcrypt.hash(adminPassword, 12);
 
 	await prisma.user.upsert({
  where: { email: adminEmail },

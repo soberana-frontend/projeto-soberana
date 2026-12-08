@@ -19,9 +19,13 @@ function extractTokenFromCookieOrHeader(req: Request): string | null {
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy) {
 	constructor() {
+		const secret = process.env.JWT_SECRET;
+		if (!secret) {
+			throw new Error('JWT_SECRET não definida nas variáveis de ambiente');
+		}
 		super({
 			jwtFromRequest: ExtractJwt.fromExtractors([extractTokenFromCookieOrHeader]),
-			secretOrKey: process.env.JWT_SECRET,
+			secretOrKey: secret,
 		});
 	}
 

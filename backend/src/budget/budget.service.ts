@@ -1,28 +1,31 @@
 import { Injectable } from '@nestjs/common';
 import { CreateBudgetDto } from './budget.dto.js';
-
-export interface BudgetRequest extends CreateBudgetDto {
- id: number;
- createdAt: string;
- status: 'new' | 'contacted' | 'closed';
-}
-
-const budgets: BudgetRequest[] = [];
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class BudgetService {
- create(dto: CreateBudgetDto): BudgetRequest {
- const budget: BudgetRequest = {
- ...dto,
- id: budgets.length + 1,
- createdAt: new Date().toISOString(),
- status: 'new',
- };
- budgets.push(budget);
- return budget;
- }
+	constructor(private readonly prisma: PrismaService) {}
 
- findAll(): BudgetRequest[] {
- return budgets;
- }
+	create(dto: CreateBudgetDto) {
+		return this.prisma.budget.create({
+			data: { ...dto, status: 'new' },
+		});
+	}
+
+	findAll(take = 20, skip = 0) {
+		const safeTake = Math.min(Math.max(1, take), 100);
+		const safeSkip = Math.max(0, skip);
+		return this.prisma.budget.findMany({
+			orderBy: { createdAt: 'desc' },
+			take: safeTake,
+			skip: safeSkip,
+		});
+	}
+
+	updateStatus(id: number, status: string) {
+		return this.prisma.budget.update({
+			where: { id },
+			data: { status },
+		});
+	}
 }

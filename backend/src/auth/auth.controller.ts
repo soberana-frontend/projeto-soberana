@@ -1,11 +1,13 @@
 import { Controller, Post, Body, Res, UnauthorizedException } from '@nestjs/common';
-import { Response } from 'express';
+import { Throttle } from '@nestjs/throttler';
+import type { Response } from 'express';
 import { AuthService } from './auth.service.js';
 
 @Controller('auth')
 export class AuthController {
 	constructor(private readonly authService: AuthService) {}
 
+	@Throttle({ default: { ttl: 60000, limit: 5 } })
 	@Post('login')
 	async login(
  @Body() loginDto: { email: string; password: string },

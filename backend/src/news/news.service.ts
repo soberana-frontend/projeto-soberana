@@ -1,44 +1,33 @@
 import { Injectable } from '@nestjs/common';
-
-export interface NewsItem {
-  id: number;
-  title: string;
-  summary: string;
-  date: string;
-  featured: boolean;
-}
-
-const NEWS_DATA: NewsItem[] = [
-  {
-    id: 1,
-    title: '[Título da notícia principal]',
-    summary: 'Resumo da notícia em duas linhas.',
-    date: '[dd de mês de aaaa]',
-    featured: true,
-  },
-  {
-    id: 2,
-    title: '[Título da notícia]',
-    summary: 'Resumo curto.',
-    date: '[data]',
-    featured: false,
-  },
-  {
-    id: 3,
-    title: '[Título da notícia]',
-    summary: 'Resumo curto.',
-    date: '[data]',
-    featured: false,
-  },
-];
+import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class NewsService {
-  findAll(): NewsItem[] {
-    return NEWS_DATA;
-  }
+	constructor(private readonly prisma: PrismaService) {}
 
-  findOne(id: number): NewsItem | undefined {
-    return NEWS_DATA.find((n) => n.id === id);
-  }
+	findAll(take = 20, skip = 0) {
+		const safeTake = Math.min(Math.max(1, take), 50);
+		const safeSkip = Math.max(0, skip);
+		return this.prisma.news.findMany({
+			orderBy: { id: 'desc' },
+			take: safeTake,
+			skip: safeSkip,
+		});
+	}
+
+	findOne(id: number) {
+		return this.prisma.news.findUnique({ where: { id } });
+	}
+
+	create(data: any) {
+		return this.prisma.news.create({ data });
+	}
+
+	update(id: number, data: any) {
+		return this.prisma.news.update({ where: { id }, data });
+	}
+
+	remove(id: number) {
+		return this.prisma.news.delete({ where: { id } });
+	}
 }

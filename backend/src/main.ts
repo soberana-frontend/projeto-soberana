@@ -1,7 +1,8 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
-import * as cookieParser from 'cookie-parser';
+import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module.js';
+import { AllExceptionsFilter } from './common/filters/http-exception.filter.js';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
@@ -17,6 +18,9 @@ async function bootstrap() {
       transform: true,
     }),
   );
+
+  // Filtro global de exceções — oculta stack traces em produção
+  app.useGlobalFilters(new AllExceptionsFilter());
 
   // CORS para permitir requisições do frontend Next.js com credenciais
   app.enableCors({
