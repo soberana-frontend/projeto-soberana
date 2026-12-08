@@ -2,6 +2,7 @@ import { Controller, Post, Body, Res, UnauthorizedException } from '@nestjs/comm
 import { Throttle } from '@nestjs/throttler';
 import type { Response } from 'express';
 import { AuthService } from './auth.service.js';
+import { LoginDto } from './auth.dto.js';
 
 @Controller('auth')
 export class AuthController {
@@ -10,7 +11,7 @@ export class AuthController {
 	@Throttle({ default: { ttl: 60000, limit: 5 } })
 	@Post('login')
 	async login(
- @Body() loginDto: { email: string; password: string },
+ @Body() loginDto: LoginDto,
  @Res({ passthrough: true }) res: Response,
 	) {
  const user = await this.authService.validateUser(loginDto.email, loginDto.password);

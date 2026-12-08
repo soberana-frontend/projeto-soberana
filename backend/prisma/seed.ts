@@ -36,9 +36,12 @@ async function main() {
  { title: 'Segurança pessoal', description: 'Proteção para pessoas e famílias', icon: 'user-shield' },
 	];
 
-	await prisma.service.deleteMany();
-	await prisma.service.createMany({ data: services });
-	console.log(`✅ ${services.length} serviços inseridos`);
+	if ((await prisma.service.count()) === 0) {
+		await prisma.service.createMany({ data: services });
+		console.log(`✅ ${services.length} serviços inseridos`);
+	} else {
+		console.log('ℹ️ Serviços já existem, nada foi alterado');
+	}
 
 	// --- Segments ---
 	const segments = [
@@ -47,9 +50,12 @@ async function main() {
  { title: 'Eventos', description: 'Equipe dimensionada para o público e para o local, do planejamento ao encerramento.' },
 	];
 
-	await prisma.segment.deleteMany();
-	await prisma.segment.createMany({ data: segments });
-	console.log(`✅ ${segments.length} segmentos inseridos`);
+	if ((await prisma.segment.count()) === 0) {
+		await prisma.segment.createMany({ data: segments });
+		console.log(`✅ ${segments.length} segmentos inseridos`);
+	} else {
+		console.log('ℹ️ Segmentos já existem, nada foi alterado');
+	}
 
 	// --- News ---
 	const news = [
@@ -58,13 +64,12 @@ async function main() {
  { title: '[Título da notícia]', summary: 'Resumo curto.', date: '[data]', featured: false },
 	];
 
-	await prisma.news.deleteMany();
-	await prisma.news.createMany({ data: news });
-	console.log(`✅ ${news.length} notícias inseridas`);
-
-	// --- Budget (limpa tabela, não insere dados fixos) ---
-	await prisma.budget.deleteMany();
-	console.log('✅ Tabela de orçamentos limpa');
+	if ((await prisma.news.count()) === 0) {
+		await prisma.news.createMany({ data: news });
+		console.log(`✅ ${news.length} notícias inseridas`);
+	} else {
+		console.log('ℹ️ Notícias já existem, nada foi alterado');
+	}
 
 	console.log('🎉 Seed concluído com sucesso!');
 	console.log(`ℹ️ Usuário admin criado/atualizado: ${adminEmail}`);
