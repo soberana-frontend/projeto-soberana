@@ -9,6 +9,7 @@ const SEALS: Seal[] = [
 	{ title: 'ISO 9001', detail: 'Gestão da qualidade' },
 	{ title: 'FENAVIST', detail: 'Certificada em 2006 e 2011' },
 	{ title: 'Maiores Empresas do DF', detail: 'Ranking 2011 e 2012' },
+	{ title: 'Organismos internacionais', detail: 'Experiência em operações' },
 ];
 
 export default function SealStrip() {

@@ -2079,9 +2079,9 @@ footer {
   text-decoration: underline;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 640px) {
   .seals-list {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   }
 }
 

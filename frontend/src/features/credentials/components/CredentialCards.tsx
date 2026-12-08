@@ -37,53 +37,6 @@ interface CredentialItem {
 
 const CREDENTIALS: CredentialItem[] = [
 	{
-		slug: 'autorizada-policia-federal',
-		title: 'Autorizada pela Polícia Federal',
-		description: 'Atuação regulamentada em segurança privada.',
-		details: {
-			intro:
-				'A segurança privada no Brasil é regulamentada e fiscalizada pela Polícia Federal, que autoriza e acompanha as empresas do setor. A Soberana atua dentro dessas exigências.',
-			timeline: [{ year: '', text: '__PLACEHOLDER__' }],
-		},
-		icon: (
-			<path d="M12 2l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V5l7-3zm-1 11l-3-3 1.4-1.4L11 14.2l5.6-5.6L18 10l-7 7z" />
-		),
-	},
-	{
-		slug: 'atuacao-organismos-internacionais',
-		title: 'Atuação com organismos internacionais',
-		description: 'Experiência em operações para organismos internacionais.',
-		details: {
-			intro:
-				'Temos experiência em operações para organismos internacionais, que costumam exigir procedimentos bem definidos. Fale com a nossa equipe para conhecer essa experiência.',
-		},
-		icon: (
-			<>
-				<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" strokeWidth="1.5" />
-				<path d="M3 12h18M12 3c-3 3-3 15 0 18M12 3c3 3 3 15 0 18" fill="none" stroke="currentColor" strokeWidth="1.5" />
-			</>
-		),
-	},
-	{
-		slug: 'certificacoes',
-		title: 'Certificações',
-		description: 'Processos e equipe com certificações reconhecidas.',
-		details: {
-			intro:
-				'Nossos processos e nossa equipe contam com certificações reconhecidas. Fale com a nossa equipe para conhecer cada uma delas.',
-			documents: [
-				{ label: '__PLACEHOLDER__', src: '', alt: 'Placeholder de documento' },
-			],
-		},
-		icon: (
-			<>
-				<circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" strokeWidth="1.5" />
-				<path d="M9 9l2 2 4-4" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-				<path d="M9 15l-1 6 4-2 4 2-1-6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-			</>
-		),
-	},
-	{
 		slug: 'supervisao-relatorios',
 		title: 'Supervisão e relatórios',
 		description: 'Acompanhamento da operação com supervisão e relatório de ocorrências.',
