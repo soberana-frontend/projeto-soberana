@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
-import { submitBudget } from '@/lib/api-client';
+import { submitBudget, describeSubmitError } from '@/lib/api-client';
 import type { CreateBudgetDto } from '@/lib/types';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -44,9 +44,9 @@ export default function BudgetForm() {
 			await submitBudget(formData);
 			setStatus('success');
 			setFormData(INITIAL_FORM);
-		} catch {
+		} catch (error) {
 			setStatus('error');
-			setErrorMessage('Erro ao enviar solicitação. Tente novamente ou entre em contato por telefone.');
+			setErrorMessage(describeSubmitError(error));
 		}
 	};
 

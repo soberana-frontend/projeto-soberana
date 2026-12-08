@@ -62,17 +62,57 @@ const FALLBACK_NEWS: NewsItem[] = [
 	{ id: 3, title: '[Título da notícia]', summary: 'Resumo curto.', date: '[data]', featured: false },
 ];
 
+/** Error from the API, with the HTTP status (0 = could not reach the server). */
+export class ApiError extends Error {
+	constructor(
+		message: string,
+		public readonly status: number,
+	) {
+		super(message);
+		this.name = 'ApiError';
+	}
+}
+
 async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
-	const res = await fetch(`${API_BASE}${endpoint}`, {
-		headers: { 'Content-Type': 'application/json' },
-		...options,
-	});
+	let res: Response;
+	try {
+		res = await fetch(`${API_BASE}${endpoint}`, {
+			headers: { 'Content-Type': 'application/json' },
+			...options,
+		});
+	} catch {
+		throw new ApiError(`Could not reach the API at ${API_BASE}`, 0);
+	}
 
 	if (!res.ok) {
-		throw new Error(`API error: ${res.status} ${res.statusText}`);
+		let detail = res.statusText;
+		try {
+			const body = await res.json();
+			detail = Array.isArray(body?.message) ? body.message.join('; ') : (body?.message ?? detail);
+		} catch {
+			// body is not JSON
+		}
+		throw new ApiError(detail, res.status);
 	}
 
 	return res.json();
+}
+
+/** Message shown to the visitor when a form submission fails. */
+export function describeSubmitError(error: unknown): string {
+	console.error('[form submit]', error);
+	if (error instanceof ApiError) {
+		if (error.status === 0) {
+			return 'Não foi possível conectar ao servidor. Tente novamente em alguns minutos ou entre em contato por telefone.';
+		}
+		if (error.status === 400) {
+			return `Confira os dados preenchidos: ${error.message}`;
+		}
+		if (error.status === 429) {
+			return 'Muitas tentativas seguidas. Aguarde um minuto e tente de novo.';
+		}
+	}
+	return 'Erro ao enviar. Tente novamente ou entre em contato por telefone.';
 }
 
 export async function getServices(): Promise<ServiceItem[]> {

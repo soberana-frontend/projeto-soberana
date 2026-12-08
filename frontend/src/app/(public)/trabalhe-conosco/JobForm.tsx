@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, type ChangeEvent, type FormEvent } from 'react';
-import { submitJobApplication } from '@/lib/api-client';
+import { submitJobApplication, describeSubmitError } from '@/lib/api-client';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -67,9 +67,9 @@ export default function JobForm() {
 			});
 			setStatus('success');
 			setFormData(INITIAL_FORM);
-		} catch {
+		} catch (error) {
 			setStatus('error');
-			setErrorMessage('Erro ao enviar candidatura. Tente novamente ou entre em contato por telefone.');
+			setErrorMessage(describeSubmitError(error));
 		}
 	};
 
