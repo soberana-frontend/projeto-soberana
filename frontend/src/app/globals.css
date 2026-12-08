@@ -2085,6 +2085,29 @@ footer {
   }
 }
 
+/* Logo oficial no selo: versão clara ou escura conforme o tema */
+.seal-logo {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  flex-shrink: 0;
+}
+
+.seal-logo img {
+  height: 32px;
+  width: auto;
+  max-width: none;
+}
+
+.seal-logo-dark,
+:root[data-theme="dark"] .seal-logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .seal-logo-dark {
+  display: block;
+}
+
 /* Cabeçalho mais baixo ao rolar a página, no desktop */
 @media (min-width: 1024px) {
   .hd {
