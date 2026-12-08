@@ -67,6 +67,17 @@ const SECTIONS: Section[] = [
 		),
 	},
 	{
+		title: 'Cookies',
+		body: (
+			<p>
+				Usamos cookies necessários para o site funcionar, como lembrar o tema escolhido e a sua resposta ao aviso de
+				cookies. Cookies de estatística, como os do Google Analytics, só são ativados se você clicar em
+				&quot;Aceitar&quot; no aviso. Se escolher &quot;Somente necessários&quot;, eles não são usados. Para mudar a
+				sua escolha, apague os dados deste site no seu navegador.
+			</p>
+		),
+	},
+	{
 		title: 'Seus direitos',
 		body: (
 			<p>

@@ -1942,6 +1942,68 @@ footer {
   }
 }
 
+/* --- Aviso de cookies --- */
+.cookie-banner {
+  position: fixed;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0.75rem;
+  z-index: 110;
+  max-width: 56rem;
+  margin-inline: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--surf);
+  color: #eef1fa;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 0.75rem;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cookie-banner p {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+.cookie-banner a {
+  color: var(--acc);
+  text-decoration: underline;
+}
+
+.cookie-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.cookie-actions .btn {
+  padding: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.cookie-banner .cookie-secondary {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow: none;
+}
+
+/* Botão do WhatsApp sobe enquanto o aviso de cookies está aberto */
+.wa {
+  bottom: calc(var(--cookie-h, 0px) + 1.25rem);
+}
+
+@media (max-width: 1023px) {
+  .wa {
+    bottom: calc(var(--cookie-h, 0px) + 0.75rem);
+  }
+}
+
 /* --- Checklist --- */
 .ck {
   list-style: none;

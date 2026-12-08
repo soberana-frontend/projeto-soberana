@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Roboto } from 'next/font/google';
-import { GoogleAnalytics } from '@next/third-parties/google';
+import CookieConsent from '@/components/ui/CookieConsent';
 import './globals.css';
 
 const roboto = Roboto({
@@ -34,9 +34,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 			</head>
 			<body>
 				{children}
-				{process.env.NEXT_PUBLIC_GA_ID && (
-					<GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
-				)}
+				{/* Cookie banner; Google Analytics loads inside it only after consent */}
+				<CookieConsent gaId={process.env.NEXT_PUBLIC_GA_ID} />
 			</body>
 		</html>
 	);
