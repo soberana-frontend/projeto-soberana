@@ -233,7 +233,7 @@ export default function BudgetForm() {
 				<p style={{ marginTop: '0.5rem' }}>
 					<a href="tel:+556133996013" style={{ color: 'var(--sky)' }}>(61) 3399-6013</a>
 					{' · '}
-					<a href="https://wa.me/5561999999999" style={{ color: 'var(--sky)' }}>WhatsApp</a>
+					<a href="https://wa.me/5561999999999" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sky)' }}>WhatsApp</a>
 				</p>
 			</div>
 		</form>
