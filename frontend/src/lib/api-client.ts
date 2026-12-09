@@ -1,66 +1,5 @@
 import { getApiBase } from './api-base';
-import type { ServiceItem, SegmentItem, NewsItem, CreateBudgetDto, BudgetRequest, CreateJobApplicationDto, JobApplication } from './types';
-
-
-const FALLBACK_SERVICES: ServiceItem[] = [
-	{
-		id: 1,
-		title: 'Vigilância patrimonial',
-		description: 'Empresas, indústrias e obras',
-		icon: 'shield-building',
-		badge: 'Armada e desarmada',
-		bullets: ['Rondas periódicas 24h', 'Equipe identificada e treinada', 'Relatórios de supervisão'],
-	},
-	{
-		id: 2,
-		title: 'Portaria e acesso',
-		description: 'Recepção e controle de entrada',
-		icon: 'badge-check',
-		bullets: ['Controle de visitantes e veículos', 'Registro digital de acesso', 'Triagem e identificação'],
-	},
-	{
-		id: 3,
-		title: 'Monitoramento',
-		description: 'Câmeras e acompanhamento remoto',
-		icon: 'monitor-cctv',
-		bullets: ['CFTV e câmeras IP', 'Central de monitoramento 24h', 'Equipamentos modernos'],
-	},
-	{
-		id: 4,
-		title: 'Escolta',
-		description: 'Deslocamentos e cargas seguras',
-		icon: 'truck-shield',
-		badge: 'Armada',
-		bullets: ['Rotas planejadas e monitoradas', 'Frota própria renovada', 'Comunicação em tempo real'],
-	},
-	{
-		id: 5,
-		title: 'Eventos',
-		description: 'Controle de público e segurança',
-		icon: 'crowd-shield',
-		bullets: ['Dimensionamento por público', 'Do planejamento ao encerramento', 'Conformidade com legislação'],
-	},
-	{
-		id: 6,
-		title: 'Segurança pessoal',
-		description: 'Proteção para pessoas e famílias',
-		icon: 'user-shield',
-		badge: 'Privada',
-		bullets: ['Profissionais especializados', 'Discrição e prontidão', 'Atendimento personalizado'],
-	},
-];
-
-const FALLBACK_SEGMENTS: SegmentItem[] = [
-	{ id: 1, title: 'Empresas e indústrias', description: 'Proteção do patrimônio, controle de acesso e rondas para operações de qualquer porte.' },
-	{ id: 2, title: 'Condomínios', description: 'Portaria, controle de visitantes e monitoramento para moradores e administração.' },
-	{ id: 3, title: 'Eventos', description: 'Equipe dimensionada para o público e para o local, do planejamento ao encerramento.' },
-];
-
-const FALLBACK_NEWS: NewsItem[] = [
-	{ id: 1, title: '[Título da notícia principal]', summary: 'Resumo da notícia em duas linhas.', date: '[dd de mês de aaaa]', featured: true },
-	{ id: 2, title: '[Título da notícia]', summary: 'Resumo curto.', date: '[data]', featured: false },
-	{ id: 3, title: '[Título da notícia]', summary: 'Resumo curto.', date: '[data]', featured: false },
-];
+import type { CreateBudgetDto, BudgetRequest, CreateJobApplicationDto, JobApplication } from './types';
 
 /** Error from the API, with the HTTP status (0 = could not reach the server). */
 export class ApiError extends Error {
@@ -73,7 +12,7 @@ export class ApiError extends Error {
 	}
 }
 
-async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
+export async function fetchApi<T>(endpoint: string, options?: RequestInit): Promise<T> {
 	let res: Response;
 	try {
 		res = await fetch(`${getApiBase()}${endpoint}`, {
@@ -113,30 +52,6 @@ export function describeSubmitError(error: unknown): string {
 		}
 	}
 	return 'Erro ao enviar. Tente novamente ou entre em contato por telefone.';
-}
-
-export async function getServices(): Promise<ServiceItem[]> {
-	try {
-		return await fetchApi<ServiceItem[]>('/services', { next: { revalidate: 3600 } });
-	} catch {
-		return FALLBACK_SERVICES;
-	}
-}
-
-export async function getSegments(): Promise<SegmentItem[]> {
-	try {
-		return await fetchApi<SegmentItem[]>('/segments', { next: { revalidate: 3600 } });
-	} catch {
-		return FALLBACK_SEGMENTS;
-	}
-}
-
-export async function getNews(): Promise<NewsItem[]> {
-	try {
-		return await fetchApi<NewsItem[]>('/news', { next: { revalidate: 1800 } });
-	} catch {
-		return FALLBACK_NEWS;
-	}
 }
 
 export async function submitBudget(data: CreateBudgetDto): Promise<BudgetRequest> {

@@ -157,6 +157,50 @@ const BY_TITLE: Record<string, SegmentContent> = {
 		],
 		note: 'O efetivo é dimensionado a cada evento. Não fechamos número antes do briefing com a produção.',
 	},
+
+	'representacoes diplomaticas': {
+		headline: 'Segurança para representações diplomáticas',
+		intro:
+			'Em uma representação diplomática, segurança e discrição são a mesma coisa. A equipe trabalha dentro do protocolo da casa, sem chamar atenção e sem deixar brecha.',
+		subsegments: [
+			'Embaixadas e consulados',
+			'Residências oficiais',
+			'Organismos internacionais',
+			'Recepções e eventos oficiais',
+		],
+		blocks: [
+			{
+				title: 'O que a operação cobre',
+				items: [
+					'Controle de acesso de visitantes, prestadores e veículos conforme o protocolo da representação',
+					'Vigilância da sede e da residência oficial',
+					'Apoio à segurança de recepções, datas nacionais e eventos oficiais',
+					'Rondas perimetrais e monitoramento',
+					'Registro de ocorrências reportado ao responsável indicado pela representação',
+				],
+			},
+			{
+				title: 'Riscos que o plano endereça',
+				items: [
+					'Acesso não autorizado à sede ou à residência',
+					'Exposição de agendas, rotinas e visitantes',
+					'Aglomeração e manifestação em frente à sede',
+					'Falha de credenciamento em evento oficial',
+					'Ocorrência sem registro formal',
+				],
+			},
+			{
+				title: 'Como começa',
+				items: [
+					'Reunião com o responsável pela segurança da representação',
+					'Leitura do protocolo e das regras da casa',
+					'Levantamento de acessos, perímetro e rotina',
+					'Implantação assistida e supervisão contínua',
+				],
+			},
+		],
+		note: 'Por confidencialidade, a Soberana não divulga as representações atendidas.',
+	},
 };
 
 /**

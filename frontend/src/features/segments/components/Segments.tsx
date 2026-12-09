@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { getSegments } from '@/lib/api-client';
+import { getSegments } from '@/lib/content';
 import type { SegmentItem } from '@/lib/types';
 import { buildSegmentContent, segmentPath } from '../segment-content';
 import { segmentIcon } from './SegmentIcons';
@@ -11,8 +11,8 @@ export default async function Segments() {
 		<section id="segmentos">
 			<div className="w">
 				<p className="eyebrow">Para quem atuamos</p>
-				<h2>Segurança sob medida para o seu segmento</h2>
-				<p className="sub2">Cada cliente tem riscos diferentes, e o plano é montado a partir deles.</p>
+				<h2>Cada ambiente, com seus próprios riscos</h2>
+				<p className="sub2">O plano de cada operação parte do local, da rotina e de quem circula por ali.</p>
 				<div className="seg">
 					{segments.map((seg) => {
 						const content = buildSegmentContent(seg.title, seg.description);

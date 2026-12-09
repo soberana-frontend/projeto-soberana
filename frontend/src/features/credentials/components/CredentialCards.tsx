@@ -72,7 +72,7 @@ const CREDENTIALS: CredentialItem[] = [
 	},
 	{
 		slug: 'plano-sob-medida',
-		title: 'Plano sob medida',
+		title: 'Plano feito a partir do seu risco',
 		description: 'Cada operação é dimensionada a partir dos riscos do cliente.',
 		details: {
 			intro:
