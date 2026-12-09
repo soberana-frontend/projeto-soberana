@@ -48,13 +48,17 @@ async function main() {
  { title: 'Empresas e indústrias', description: 'Proteção do patrimônio, controle de acesso e rondas para operações de qualquer porte.' },
  { title: 'Condomínios', description: 'Portaria, controle de visitantes e monitoramento para moradores e administração.' },
  { title: 'Eventos', description: 'Equipe dimensionada para o público e para o local, do planejamento ao encerramento.' },
+ { title: 'Representações diplomáticas', description: 'Controle de acesso com protocolo, vigilância de sedes e residências e apoio a eventos oficiais.' },
 	];
 
-	if ((await prisma.segment.count()) === 0) {
-		await prisma.segment.createMany({ data: segments });
-		console.log(`✅ ${segments.length} segmentos inseridos`);
+	// Cria só os segmentos que ainda não existem (pelo título); nunca altera nem apaga os existentes
+	const existingTitles = new Set((await prisma.segment.findMany({ select: { title: true } })).map((seg) => seg.title));
+	const missingSegments = segments.filter((seg) => !existingTitles.has(seg.title));
+	if (missingSegments.length > 0) {
+		await prisma.segment.createMany({ data: missingSegments });
+		console.log(`✅ ${missingSegments.length} segmento(s) inserido(s): ${missingSegments.map((seg) => seg.title).join(', ')}`);
 	} else {
-		console.log('ℹ️ Segmentos já existem, nada foi alterado');
+		console.log('ℹ️ Todos os segmentos já existem, nada foi alterado');
 	}
 
 	// --- News ---
