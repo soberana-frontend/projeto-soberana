@@ -443,8 +443,10 @@ nav .btn {
   align-items: center;
   position: relative;
   z-index: 1;
+  width: 100%;
+  margin-inline: 0;
   padding-top: calc(var(--header-h) + clamp(0rem, 1.5vw, 0.875rem));
-  padding-inline: max(1rem, calc((100% - 1200px) / 2 + 1rem));
+  padding-inline: 16px;
 }
 
 .eyebrow {
@@ -506,7 +508,7 @@ h1 em {
   }
 
   .hero .w {
-    padding-inline: 1rem;
+    padding-inline: 16px;
   }
 
   h1 {
