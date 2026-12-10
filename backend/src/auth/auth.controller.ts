@@ -1,5 +1,5 @@
 import { Controller, Post, Body, Res, UnauthorizedException } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
+import { Throttle } from '../common/throttle.decorator.js';
 import type { Response } from 'express';
 import { AuthService } from './auth.service.js';
 import { LoginDto } from './auth.dto.js';
