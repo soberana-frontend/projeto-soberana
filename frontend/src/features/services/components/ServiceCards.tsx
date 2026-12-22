@@ -59,7 +59,7 @@ export default function ServiceCards({ services }: ServiceCardsProps) {
 											src={photo}
 											alt=""
 											fill
-											sizes={index === 0 ? '(min-width: 1024px) 760px, 100vw' : '(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw'}
+											sizes={index === 0 ? '(min-width: 1024px) 760px, 100vw' : '(min-width: 1024px) 380px, 50vw'}
 										/>
 									)}
 									<div className="svc-text">
