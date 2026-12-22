@@ -1,4 +1,5 @@
 import { cacheLife } from 'next/cache';
+import { findService } from '@/features/services/service-catalog';
 import { fetchApi } from './api-client';
 import type { ServiceItem, SegmentItem, NewsItem } from './types';
 
@@ -7,6 +8,14 @@ import type { ServiceItem, SegmentItem, NewsItem } from './types';
 // node_modules/next/dist/docs/01-app/01-getting-started/08-caching.md, "Data-level caching").
 // When the API can't be reached the site shows the fallback content below.
 // Server-only: client components import from ./api-client instead.
+
+// Shown even when it is not registered in the admin panel. Once it is, the panel's version is used.
+const CLEANING_SERVICE: ServiceItem = {
+	id: 0,
+	title: 'Limpeza',
+	description: 'Empresas e condomínios',
+	icon: 'building',
+};
 
 const FALLBACK_SERVICES: ServiceItem[] = [
 	{
@@ -45,12 +54,7 @@ const FALLBACK_SERVICES: ServiceItem[] = [
 		description: 'Proteção para pessoas e famílias',
 		icon: 'user-shield',
 	},
-	{
-		id: 7,
-		title: 'Limpeza',
-		description: 'Empresas e condomínios',
-		icon: 'building',
-	},
+	CLEANING_SERVICE,
 ];
 
 const FALLBACK_SEGMENTS: SegmentItem[] = [
@@ -70,7 +74,9 @@ export async function getServices(): Promise<ServiceItem[]> {
 	'use cache';
 	cacheLife('hours');
 	try {
-		return await fetchApi<ServiceItem[]>('/services');
+		const services = await fetchApi<ServiceItem[]>('/services');
+		const hasCleaning = services.some((service) => findService(service.title)?.key === 'limpeza');
+		return hasCleaning ? services : [...services, CLEANING_SERVICE];
 	} catch {
 		return FALLBACK_SERVICES;
 	}
