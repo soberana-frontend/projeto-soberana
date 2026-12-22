@@ -4,5 +4,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://soberana-v
 export const PHONE_DISPLAY = '(61) 3399-6013';
 export const PHONE_E164 = '+556133996013';
 
-/** Every WhatsApp link on the site uses this, with a first message already written. */
-export const WHATSAPP_URL = `https://wa.me/5561999887543?text=${encodeURIComponent('Olá! Vim pelo site e gostaria de falar com a Soberana.')}`;
+/** Link that opens a WhatsApp chat with the company, with the message already written. */
+export const whatsappUrl = (message: string) => `https://wa.me/5561999887543?text=${encodeURIComponent(message)}`;
+
+/** Default WhatsApp link used across the site. */
+export const WHATSAPP_URL = whatsappUrl('Olá! Vim pelo site e gostaria de falar com a Soberana.');
