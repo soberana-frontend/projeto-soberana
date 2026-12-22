@@ -18,7 +18,7 @@ export default function OrcamentoLimpezaPage() {
 	return (
 		<main className="page-narrow">
 			<div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-				<p className="eyebrow" style={{ color: 'var(--sky)' }}>Limpeza</p>
+				<p className="eyebrow">Limpeza</p>
 				<h1>Orçamento de limpeza</h1>
 				<p style={{ color: 'var(--mut)', fontSize: '1.1rem', marginTop: '1rem' }}>
 					Conte como é o local e com que frequência precisa do serviço. A proposta parte dessas informações.

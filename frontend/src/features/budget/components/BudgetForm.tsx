@@ -3,6 +3,7 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { submitBudget, describeSubmitError } from '@/lib/api-client';
 import type { CreateBudgetDto } from '@/lib/types';
+import { WHATSAPP_URL } from '@/lib/site';
 import { SERVICE_CATALOG } from '@/features/services/service-catalog';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -304,9 +305,9 @@ export default function BudgetForm({
 			<div style={{ marginTop: '2rem', textAlign: 'center', color: 'var(--mut)' }}>
 				<p>Ou entre em contato diretamente:</p>
 				<p style={{ marginTop: '0.5rem' }}>
-					<a href="tel:+556133996013" style={{ color: 'var(--sky)' }}>(61) 3399-6013</a>
+					<a href="tel:+556133996013" style={{ color: 'var(--acc)' }}>(61) 3399-6013</a>
 					{' · '}
-					<a href="https://wa.me/5561999999999" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--sky)' }}>WhatsApp</a>
+					<a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--acc)' }}>WhatsApp</a>
 				</p>
 			</div>
 		</form>

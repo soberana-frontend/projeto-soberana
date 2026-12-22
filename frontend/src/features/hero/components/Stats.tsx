@@ -5,7 +5,8 @@ interface StatItem {
 
 const STATS: StatItem[] = [
 	{ value: '+30 anos', label: 'de atuação no mercado' },
-	{ value: '+2.000', label: 'postos de trabalho' },
+	{ value: '3.200', label: 'colaboradores' },
+	{ value: '1.500', label: 'postos de trabalho' },
 	{ value: '24 horas', label: 'de atendimento e suporte à operação' },
 ];
 

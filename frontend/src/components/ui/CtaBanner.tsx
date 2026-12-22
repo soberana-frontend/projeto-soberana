@@ -1,3 +1,5 @@
+import { WHATSAPP_URL } from '@/lib/site';
+
 export default function CtaBanner() {
 	return (
 		<div className="band" id="contato">
@@ -6,7 +8,7 @@ export default function CtaBanner() {
 				<p>Conte o que você precisa e receba uma proposta sob medida.</p>
 				<div className="cta">
 					<a className="btn" href="tel:+556133996013">Ligar: (61) 3399-6013</a>
-					<a className="btn o" href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+					<a className="btn o" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
 				</div>
 			</div>
 		</div>

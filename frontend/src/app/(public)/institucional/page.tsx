@@ -22,6 +22,12 @@ const VALUES: ValueItem[] = [
 	{ title: 'Responsabilidade social', desc: 'Ações sociais e preocupação com o meio ambiente como parte do negócio.', icon: '🌱' },
 ];
 
+const FACTS = [
+	{ value: '1996', label: 'ano de fundação' },
+	{ value: '3.200', label: 'colaboradores' },
+	{ value: '1.500', label: 'postos de trabalho' },
+];
+
 export default function InstitucionalPage() {
 	return (
 		<>
@@ -37,14 +43,19 @@ export default function InstitucionalPage() {
 								A Soberana Segurança e Vigilância foi fundada em <strong>30 de janeiro de 1996</strong> pelo empresário
 								Irenaldo Pereira Lima. Iniciou suas operações com uma equipe de 30 profissionais, focada inicialmente
 								em segurança para eventos. Ao longo de três décadas, a empresa cresceu de forma consistente e hoje conta
-								com mais de <strong>300 colaboradores</strong>, sede própria em Águas Claras – DF e uma estrutura ampla
+								com <strong>3.200 colaboradores</strong>, sede própria em Águas Claras – DF e uma estrutura ampla
 								equipada com sistema moderno de gestão da qualidade.
 							</p>
 						</div>
-						{/* TODO: Substituir por foto real da equipe/sede da Soberana */}
-						<div className="inst-img" role="img" aria-label="Equipe Soberana Segurança e Vigilância">
-							<span className="inst-img-placeholder">📷 Foto da equipe</span>
-						</div>
+						{/* Trocar por foto real da equipe ou da sede quando houver */}
+						<dl className="inst-facts">
+							{FACTS.map((fact) => (
+								<div key={fact.label}>
+									<dt>{fact.label}</dt>
+									<dd>{fact.value}</dd>
+								</div>
+							))}
+						</dl>
 					</div>
 				</section>
 
@@ -58,7 +69,7 @@ export default function InstitucionalPage() {
 							mão de obra terceirizada. Para manter o padrão elevado, investe continuamente em treinamento por meio de
 							palestras e cursos de reciclagem, renovação da frota para fiscalização e aquisição de equipamentos
 							modernos de monitoramento eletrônico. A empresa segue rigorosamente a legislação vigente, em especial a
-							Lei 7.102/83 e a Portaria 387/06, garantindo conformidade total nas operações.
+							Lei nº 14.967/2024 (Estatuto da Segurança Privada) e o Decreto nº 13.012/2026, garantindo conformidade total nas operações.
 						</p>
 					</div>
 				</section>

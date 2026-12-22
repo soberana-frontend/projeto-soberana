@@ -10,7 +10,7 @@ export default function OrcamentoPage() {
 	return (
 		<main className="page-narrow">
 			<div style={{ textAlign: 'center', marginBottom: '3rem' }}>
-				<p className="eyebrow" style={{ color: 'var(--sky)' }}>Orçamento</p>
+				<p className="eyebrow">Orçamento</p>
 				<h1>Solicite seu orçamento personalizado</h1>
 				<p style={{ color: 'var(--mut)', fontSize: '1.1rem', marginTop: '1rem' }}>
 					Conte-nos sobre sua necessidade e receba uma proposta sob medida.
