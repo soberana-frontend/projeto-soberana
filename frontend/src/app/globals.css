@@ -1358,120 +1358,167 @@ h2 {
   }
 }
 
-/* --- Segmentos (cards escuros sobre fundo claro) --- */
+/* --- Segmentos: foto do lugar em cor natural, texto num card claro ---
+   Os cards de serviços logo acima mostram pessoas sobre azul; estes mostram lugares. */
 .seg {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
   display: grid;
-  gap: 1rem;
-  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.seg article {
+.seg-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(180deg, #1e2950, #1a2345 55%);
-  border: 1px solid #3a4580;
-  border-left: 5px solid var(--sky);
+  overflow: hidden;
+  border: 1px solid var(--card-border);
   border-radius: 0.75rem;
-  padding: 1.5rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 16px rgba(6, 12, 32, 0.18);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  background: var(--card-bg);
 }
 
-.seg article:hover,
-.seg article:focus-within {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 38px rgba(6, 12, 32, 0.28);
-  border-color: #4b5999;
-  border-left-color: var(--acc);
+/* Sem position aqui: o link do título precisa se estender até o .seg-card */
+.seg-photo {
+  display: flex;
+  align-items: flex-end;
+  height: 260px;
+  padding: 1.25rem 1.375rem;
+  background: var(--brand);
+}
+
+.seg-img {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 260px;
+}
+
+.seg-img img {
+  object-fit: cover;
+}
+
+.seg-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26, 35, 69, 0) 35%, rgba(26, 35, 69, 0.92) 92%);
+}
+
+.seg-photo h3 {
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.seg-empresas-e-industrias img { object-position: 50% 30%; }
+.seg-condominios img { object-position: 62% 60%; }
+.seg-eventos img { object-position: 50% 85%; }
+.seg-representacoes-diplomaticas img { object-position: 45% 40%; }
+
+/* O link do título cobre o card inteiro */
+.seg-photo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.seg-photo a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.seg-card:focus-within {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.seg-photo a:focus-visible {
+  outline: none;
+}
+
+.seg-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.375rem 1.25rem;
+}
+
+/* Fio dourado entre a foto e o texto; corre o card inteiro ao apontar */
+.seg-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--gold);
+  transform: scaleX(0.22);
+  transform-origin: left;
+}
+
+.seg-card:hover .seg-body::before,
+.seg-card:focus-within .seg-body::before {
+  transform: scaleX(1);
+}
+
+.seg-body p {
+  margin: 0 0 1rem;
+  color: var(--body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Exemplos: linhas, não etiquetas, para não parecerem botões */
+.seg-list {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+}
+
+.seg-list li {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--card-border);
+  color: var(--heading);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.seg-cta {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--card-border);
+  color: var(--link);
+  font-weight: 700;
+}
+
+.seg-card:hover .seg-cta {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .seg article:hover {
-    transform: translateY(-5px);
+  .seg-body::before {
+    transition: transform 0.35s ease;
   }
 }
 
+/* Ícone usado no topo da página de cada segmento */
 .seg-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 3.5rem;
   height: 3.5rem;
-  margin-bottom: 1.15rem;
+  border: 1px solid;
   border-radius: 0.875rem;
-  background: linear-gradient(160deg, rgba(92, 200, 255, 0.24), rgba(43, 58, 145, 0.35));
-  border: 1px solid rgba(92, 200, 255, 0.38);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 14px rgba(6, 12, 32, 0.28);
-  color: #bfe7ff;
-  transition: color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.seg article:hover .seg-icon,
-.seg article:focus-within .seg-icon {
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px rgba(92, 200, 255, 0.22);
 }
 
 .seg-icon svg {
   width: 1.75rem;
   height: 1.75rem;
-}
-
-.seg h3 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.1rem, 3vw, 1.35rem);
-  color: #fff;
-}
-
-.seg p {
-  color: #d6dcf5;
-  margin: 0 0 1rem;
-  font-size: clamp(0.9rem, 2vw, 1rem);
-}
-
-/* Sub-segmentos: os exemplos que fazem o visitante se reconhecer no card */
-.seg-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-}
-
-.seg-tags li {
-  padding: 0.2rem 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: rgba(92, 200, 255, 0.08);
-  color: #c9d3f2;
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.seg-link {
-  margin-top: auto;
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.5rem 0.95rem;
-  border: 1px solid rgba(92, 200, 255, 0.35);
-  border-radius: 999px;
-  color: var(--acc);
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.seg-link:hover {
-  background: var(--sky);
-  border-color: var(--sky);
-  color: #0d1730;
-}
-
-.seg-link:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 3px;
 }
 
 /* --- Página de um segmento (/segmentos/[slug]) ---
@@ -2192,7 +2239,7 @@ footer {
 
   /* Card que sobra sozinho na última linha ocupa a linha inteira.
      Vale para qualquer quantidade ímpar de segmentos vindos da API. */
-  .seg article:last-child:nth-child(odd) {
+  .seg-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 
@@ -2376,7 +2423,7 @@ footer {
     grid-template-columns: repeat(4, 1fr);
   }
 
-  .seg article:last-child:nth-child(odd) {
+  .seg-card:last-child:nth-child(odd) {
     grid-column: auto;
   }
 
@@ -2475,15 +2522,83 @@ footer {
 }
 
 /* --- Página Institucional --- */
+/* Páginas de coluna estreita: o fundo ocupa a tela toda e só o conteúdo é limitado */
+.page-narrow {
+  --page-w: 800px;
+  padding: 4rem max(1rem, (100% - var(--page-w)) / 2);
+}
+
+.page-narrow-wide {
+  --page-w: 900px;
+}
+
+.page-narrow h1 {
+  margin-inline: auto;
+  color: var(--heading);
+  font-size: clamp(1.875rem, 4.2vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-shadow: none;
+}
+
+/* Topo das páginas internas. O cabeçalho é sticky e já ocupa o próprio espaço,
+   então aqui não se soma --header-h. */
 .inst-hero {
-  padding: calc(var(--header-h) + 1.5rem) 0 2rem;
-  background: #2a4a8a;
-  text-align: center;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  padding: 3rem 0 2.25rem;
+  background: var(--brand);
 }
 
 .inst-hero h1 {
+  max-width: 22ch;
+  margin: 0;
   color: #fff;
-  margin-top: 0.5rem;
+  font-size: clamp(1.875rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-shadow: none;
+}
+
+.inst-hero .eyebrow {
+  color: #fff;
+}
+
+/* Mesmo traço dourado dos cards */
+.inst-hero .w::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 1.25rem;
+  background: var(--gold);
+}
+
+.inst-hero.has-photo {
+  min-height: clamp(260px, 38vw, 420px);
+}
+
+.inst-hero-photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+/* Azul fechado do lado do texto, foto aberta do outro */
+.inst-hero.has-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(26, 35, 69, 0.94) 25%, rgba(26, 35, 69, 0.15) 85%);
+}
+
+@media (max-width: 767px) {
+  .inst-hero.has-photo::before {
+    background: linear-gradient(180deg, rgba(26, 35, 69, 0.2) 0%, rgba(26, 35, 69, 0.94) 75%);
+  }
 }
 
 .inst-split {
@@ -2500,7 +2615,7 @@ footer {
 }
 
 .inst-text h2 {
-  color: var(--gold);
+  color: var(--heading);
   margin-bottom: 1rem;
 }
 

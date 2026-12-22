@@ -1,8 +1,10 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { getSegments } from '@/lib/content';
+import { slugify } from '@/lib/slug';
 import type { SegmentItem } from '@/lib/types';
 import { buildSegmentContent, segmentPath } from '../segment-content';
-import { segmentIcon } from './SegmentIcons';
+import { SEGMENT_PHOTOS } from '../segment-photos';
 
 export default async function Segments() {
 	const segments: SegmentItem[] = await getSegments();
@@ -13,30 +15,41 @@ export default async function Segments() {
 				<p className="eyebrow">Para quem atuamos</p>
 				<h2>Cada ambiente, com seus próprios riscos</h2>
 				<p className="sub2">O plano de cada operação parte do local, da rotina e de quem circula por ali.</p>
-				<div className="seg">
+				<ul className="seg">
 					{segments.map((seg) => {
-						const content = buildSegmentContent(seg.title, seg.description);
-						const href = segmentPath(seg.title);
+						const slug = slugify(seg.title);
+						const photo = SEGMENT_PHOTOS[slug];
+						const { subsegments } = buildSegmentContent(seg.title, seg.description);
 
 						return (
-							<article key={seg.id}>
-								<span className="seg-icon">{segmentIcon(seg.title)}</span>
-								<h3>{seg.title}</h3>
-								<p>{seg.description}</p>
-								{content.subsegments.length > 0 && (
-									<ul className="seg-tags" aria-label={`Exemplos em ${seg.title.toLowerCase()}`}>
-										{content.subsegments.slice(0, 3).map((sub) => (
-											<li key={sub}>{sub}</li>
-										))}
-									</ul>
-								)}
-								<Link className="seg-link" href={href} aria-label={`Ver a página de ${seg.title.toLowerCase()}`}>
-									Ver o segmento<span aria-hidden="true"> →</span>
-								</Link>
-							</article>
+							<li key={seg.id} className={`seg-card seg-${slug}`}>
+								<div className="seg-photo">
+									<span className="seg-img" aria-hidden="true">
+										{photo && (
+											<Image src={photo} alt="" fill sizes="(min-width: 1280px) 25vw, (min-width: 640px) 50vw, 100vw" />
+										)}
+									</span>
+									<h3>
+										<Link href={segmentPath(seg.title)}>{seg.title}</Link>
+									</h3>
+								</div>
+								<div className="seg-body">
+									<p>{seg.description}</p>
+									{subsegments.length > 0 && (
+										<ul className="seg-list" aria-label={`Exemplos em ${seg.title.toLowerCase()}`}>
+											{subsegments.slice(0, 3).map((sub) => (
+												<li key={sub}>{sub}</li>
+											))}
+										</ul>
+									)}
+									<span className="seg-cta" aria-hidden="true">
+										Ver o que o plano cobre
+									</span>
+								</div>
+							</li>
 						);
 					})}
-				</div>
+				</ul>
 			</div>
 		</section>
 	);

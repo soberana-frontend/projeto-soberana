@@ -16,7 +16,7 @@ const CLEANING_QUESTIONS: ExtraQuestion[] = [
 
 export default function OrcamentoLimpezaPage() {
 	return (
-		<main style={{ padding: '4rem 1rem', maxWidth: '800px', margin: '0 auto' }}>
+		<main className="page-narrow">
 			<div style={{ textAlign: 'center', marginBottom: '3rem' }}>
 				<p className="eyebrow" style={{ color: 'var(--sky)' }}>Limpeza</p>
 				<h1>Orçamento de limpeza</h1>

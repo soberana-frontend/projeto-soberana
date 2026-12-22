@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function OrcamentoPage() {
 	return (
-		<main style={{ padding: '4rem 1rem', maxWidth: '800px', margin: '0 auto' }}>
+		<main className="page-narrow">
 			<div style={{ textAlign: 'center', marginBottom: '3rem' }}>
 				<p className="eyebrow" style={{ color: 'var(--sky)' }}>Orçamento</p>
 				<h1>Solicite seu orçamento personalizado</h1>

@@ -11,7 +11,7 @@ export default function TrabalheConoscoPage() {
 	return (
 		<>
 			<PageHero eyebrow="Carreiras" title="Trabalhe conosco" />
-			<main style={{ padding: '4rem 1rem', maxWidth: '800px', margin: '0 auto' }}>
+			<main className="page-narrow">
 				<div style={{ textAlign: 'center', marginBottom: '3rem' }}>
 					<p style={{ color: 'var(--body)', fontSize: '1.1rem', lineHeight: 1.7 }}>
 						A Soberana está sempre em busca de profissionais dedicados e comprometidos com a excelência.
