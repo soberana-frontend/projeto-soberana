@@ -34,6 +34,7 @@ async function main() {
  { title: 'Escolta', description: 'Deslocamentos e cargas seguras', icon: 'route' },
  { title: 'Eventos', description: 'Controle de público e segurança', icon: 'users' },
  { title: 'Segurança pessoal', description: 'Proteção para pessoas e famílias', icon: 'user-shield' },
+ { title: 'Limpeza', description: 'Empresas e condomínios', icon: 'building' },
 	];
 
 	if ((await prisma.service.count()) === 0) {
