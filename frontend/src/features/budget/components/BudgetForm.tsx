@@ -3,6 +3,7 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { submitBudget, describeSubmitError } from '@/lib/api-client';
 import type { CreateBudgetDto } from '@/lib/types';
+import { SERVICE_CATALOG } from '@/features/services/service-catalog';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -15,17 +16,44 @@ const INITIAL_FORM: CreateBudgetDto = {
 	message: '',
 };
 
-const SERVICE_VALUES = ['vigilancia', 'portaria', 'monitoramento', 'escolta', 'eventos', 'seguranca-pessoal'];
+/** Optional select whose answer is added to the message, so the team reads it with the request. */
+export interface ExtraQuestion {
+	id: string;
+	label: string;
+	options: string[];
+}
 
-export default function BudgetForm() {
-	const [formData, setFormData] = useState<CreateBudgetDto>(INITIAL_FORM);
+interface BudgetFormProps {
+	/** Service selected when the page opens. */
+	defaultService?: string;
+	extraQuestions?: ExtraQuestion[];
+	messagePlaceholder?: string;
+}
+
+const fieldStyle = {
+	width: '100%',
+	padding: '0.75rem',
+	borderRadius: '6px',
+	border: '1px solid var(--line)',
+	background: 'var(--bg)',
+	color: 'var(--tx)',
+	fontSize: '1rem',
+};
+
+export default function BudgetForm({
+	defaultService = '',
+	extraQuestions = [],
+	messagePlaceholder = 'Descreva sua necessidade, local, número de postos, horário de operação...',
+}: BudgetFormProps) {
+	const [formData, setFormData] = useState<CreateBudgetDto>({ ...INITIAL_FORM, serviceType: defaultService });
+	const [answers, setAnswers] = useState<Record<string, string>>({});
 	const [status, setStatus] = useState<SubmitStatus>('idle');
 	const [errorMessage, setErrorMessage] = useState('');
 
 	// Preselect the service when coming from a service card (/orcamento?servico=...)
 	useEffect(() => {
 		const servico = new URLSearchParams(window.location.search).get('servico');
-		if (servico && SERVICE_VALUES.includes(servico)) {
+		if (servico && SERVICE_CATALOG.some((service) => service.key === servico)) {
 			setFormData((prev) => ({ ...prev, serviceType: servico }));
 		}
 	}, []);
@@ -41,9 +69,13 @@ export default function BudgetForm() {
 		setErrorMessage('');
 
 		try {
-			await submitBudget(formData);
+			const details = extraQuestions
+				.filter((question) => answers[question.id])
+				.map((question) => `${question.label}: ${answers[question.id]}`);
+			await submitBudget({ ...formData, message: [...details, formData.message].join('\n') });
 			setStatus('success');
-			setFormData(INITIAL_FORM);
+			setFormData({ ...INITIAL_FORM, serviceType: defaultService });
+			setAnswers({});
 		} catch (error) {
 			setStatus('error');
 			setErrorMessage(describeSubmitError(error));
@@ -180,14 +212,38 @@ export default function BudgetForm() {
 						}}
 					>
 						<option value="">Selecione um serviço</option>
-						<option value="vigilancia">Vigilância patrimonial</option>
-						<option value="portaria">Portaria e acesso</option>
-						<option value="monitoramento">Monitoramento</option>
-						<option value="escolta">Escolta</option>
-						<option value="eventos">Eventos</option>
-						<option value="seguranca-pessoal">Segurança pessoal</option>
+						{SERVICE_CATALOG.map((service) => (
+							<option key={service.key} value={service.key}>
+								{service.label}
+							</option>
+						))}
 					</select>
 				</div>
+
+				{extraQuestions.length > 0 && (
+					<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '1.5rem' }}>
+						{extraQuestions.map((question) => (
+							<div key={question.id}>
+								<label htmlFor={question.id} style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--tx)', fontWeight: '500' }}>
+									{question.label}
+								</label>
+								<select
+									id={question.id}
+									value={answers[question.id] ?? ''}
+									onChange={(e) => setAnswers((prev) => ({ ...prev, [question.id]: e.target.value }))}
+									style={fieldStyle}
+								>
+									<option value="">Selecione</option>
+									{question.options.map((option) => (
+										<option key={option} value={option}>
+											{option}
+										</option>
+									))}
+								</select>
+							</div>
+						))}
+					</div>
+				)}
 
 				<div>
 					<label htmlFor="message" style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--tx)', fontWeight: '500' }}>
@@ -200,7 +256,8 @@ export default function BudgetForm() {
 						onChange={handleChange}
 						required
 						rows={5}
-						placeholder="Descreva sua necessidade, local, número de postos, horário de operação..."
+						maxLength={1800}
+						placeholder={messagePlaceholder}
 						style={{
 							width: '100%',
 							padding: '0.75rem',

@@ -5,7 +5,8 @@ import CtaBanner from '@/components/ui/CtaBanner';
 import PageHero from '@/components/ui/PageHero';
 import { segmentIcon } from '@/features/segments/components/SegmentIcons';
 import { buildSegmentContent, segmentPath, type SegmentContent } from '@/features/segments/segment-content';
-import { getSegments } from '@/lib/api-client';
+import { SEGMENT_PHOTOS } from '@/features/segments/segment-photos';
+import { getSegments } from '@/lib/content';
 import { slugify } from '@/lib/slug';
 import type { SegmentItem } from '@/lib/types';
 
@@ -53,7 +54,7 @@ export default async function SegmentoPage({ params }: { params: Promise<{ slug:
 
 	return (
 		<>
-			<PageHero eyebrow="Segmentos atendidos" title={content.headline} />
+			<PageHero eyebrow="Segmentos atendidos" title={content.headline} photo={SEGMENT_PHOTOS[slug]} />
 
 			<main className="seg-page">
 				<section>

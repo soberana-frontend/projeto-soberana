@@ -37,33 +37,35 @@ const PARTNERS: PartnerItem[] = [
 
 export default function ParceirosPage() {
 	return (
-		<main style={{ padding: '4rem 1rem', maxWidth: '900px', margin: '0 auto' }}>
+		<>
 			<PageHero eyebrow="Rede de apoio" title="Nossos parceiros" />
-			<p style={{ color: 'var(--mut)', fontSize: '1.1rem', marginTop: '1rem', lineHeight: 1.7 }}>
-				A Soberana mantém parcerias estratégicas com as principais entidades do setor de segurança
-				privada e serviços terceirizados, garantindo conformidade, atualização constante e
-				fortalecimento institucional.
-			</p>
-
-			<section style={{ marginTop: '3rem' }}>
-				<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
-					{PARTNERS.map((p) => (
-						<div key={p.name} style={{ background: 'var(--surf)', padding: '2rem', borderRadius: '8px', borderLeft: '4px solid var(--gold)' }}>
-							<h3 style={{ color: 'var(--acc)', marginBottom: '0.25rem', fontSize: '1.3rem' }}>{p.name}</h3>
-							<p style={{ color: 'var(--gold)', fontSize: '0.9rem', marginBottom: '1rem', fontStyle: 'italic' }}>{p.fullName}</p>
-							<p style={{ color: 'var(--tx)', lineHeight: 1.7 }}>{p.desc}</p>
-						</div>
-					))}
-				</div>
-			</section>
-
-			<section style={{ marginTop: '3rem', padding: '2rem', background: 'var(--surf)', borderRadius: '12px', textAlign: 'center' }}>
-				<h2 style={{ color: 'var(--gold)', marginBottom: '1rem' }}>Quer ser nosso parceiro?</h2>
-				<p style={{ color: 'var(--mut)', marginBottom: '1.5rem' }}>
-					Entre em contato conosco para conhecer oportunidades de parceria e colaboração.
+			<main className="page-narrow page-narrow-wide">
+				<p style={{ color: 'var(--mut)', fontSize: '1.1rem', marginTop: '1rem', lineHeight: 1.7 }}>
+					A Soberana mantém parcerias estratégicas com as principais entidades do setor de segurança
+					privada e serviços terceirizados, garantindo conformidade, atualização constante e
+					fortalecimento institucional.
 				</p>
-				<a className="btn" href="/orcamento">Falar com a equipe</a>
-			</section>
-		</main>
+
+				<section style={{ marginTop: '3rem' }}>
+					<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '1.5rem' }}>
+						{PARTNERS.map((p) => (
+							<div key={p.name} className="form-dark" style={{ background: 'var(--surf)', padding: '2rem', borderRadius: '8px', borderLeft: '4px solid var(--gold)' }}>
+								<h3 style={{ color: 'var(--acc)', marginBottom: '0.25rem', fontSize: '1.3rem' }}>{p.name}</h3>
+								<p style={{ color: 'var(--gold)', fontSize: '0.9rem', marginBottom: '1rem', fontStyle: 'italic' }}>{p.fullName}</p>
+								<p style={{ color: 'var(--tx)', lineHeight: 1.7 }}>{p.desc}</p>
+							</div>
+						))}
+					</div>
+				</section>
+
+				<section className="form-dark" style={{ marginTop: '3rem', padding: '2rem', background: 'var(--surf)', borderRadius: '12px', textAlign: 'center' }}>
+					<h2 style={{ color: 'var(--gold)', marginBottom: '1rem' }}>Quer ser nosso parceiro?</h2>
+					<p style={{ color: 'var(--mut)', marginBottom: '1.5rem' }}>
+						Entre em contato conosco para conhecer oportunidades de parceria e colaboração.
+					</p>
+					<a className="btn" href="/orcamento">Falar com a equipe</a>
+				</section>
+			</main>
+		</>
 	);
 }

@@ -124,13 +124,25 @@ A alternância de tema funciona via atributo `data-theme` no elemento `<html>`:
 A autenticação do `/admin` utiliza cookies **HTTP-only** com criptografia TLS de ponta a ponta em produção:
 
 - **Cookie seguro**: o token JWT é definido pelo backend via `Set-Cookie` com flags `HttpOnly`, `Secure` (produção), `SameSite: lax`, `path: /` e `maxAge: 24h`. O JavaScript do navegador **não consegue ler** o token, protegendo contra XSS.
-- **Middleware server-side**: [`frontend/src/middleware.ts`](frontend/src/middleware.ts) protege todas as rotas `/admin/*` no Edge Runtime, redirecionando para `/admin/login` antes de renderizar qualquer HTML caso o cookie esteja ausente.
+- **Um domínio só**: o navegador chama `/api/...` no próprio site, e o [`frontend/next.config.mjs`](frontend/next.config.mjs) repassa para o backend (`BACKEND_URL`). Assim o cookie pertence ao domínio do site, mesmo com frontend e backend em projetos `.vercel.app` diferentes.
+- **Proxy server-side**: [`frontend/src/proxy.ts`](frontend/src/proxy.ts) (antigo `middleware.ts`, renomeado no Next 16) protege todas as rotas `/admin/*`, redirecionando para `/admin/login` caso o cookie esteja ausente. A validade do token é conferida pela API em toda chamada; uma resposta 401 leva o painel de volta ao login ([`frontend/src/lib/admin-api.ts`](frontend/src/lib/admin-api.ts)).
 - **Estratégia JWT híbrida**: [`backend/src/auth/strategies/jwt.strategy.ts`](backend/src/auth/strategies/jwt.strategy.ts) extrai o token prioritariamente de `req.cookies.token`, com fallback para header `Authorization: Bearer` (compatibilidade com Swagger/integrações externas).
-- **Logout dedicado**: rota `POST /auth/logout` limpa o cookie via `res.clearCookie()`.
+- **Logout dedicado**: o botão "Sair do Painel" chama `POST /api/auth/logout`, que limpa o cookie via `res.clearCookie()`.
+- **Login validado**: `LoginDto` com `class-validator`; corpo inválido retorna 400.
+- **Limite de tentativas por visitante**: atrás do repasse todas as chamadas chegam à API do mesmo endereço da Vercel. Por isso o [`proxy.ts`](frontend/src/proxy.ts) envia o IP do visitante em `x-client-ip` junto com `x-proxy-secret`, e o [`ClientIpThrottlerGuard`](backend/src/common/guards/client-ip-throttler.guard.ts) só usa esse IP quando o segredo confere com `PROXY_SECRET` ([`client-ip.ts`](backend/src/common/client-ip.ts)). `x-forwarded-for` enviado por quem chama a API nunca é aceito. O contador fica na memória de cada instância; para um limite global, configure uma regra de Rate Limiting no Firewall da Vercel para `/api/auth/login`, `/api/budget` e `/api/job-applications`.
+- **Cabeçalhos de segurança**: o site envia HSTS, `X-Frame-Options: DENY`, `frame-ancestors 'none'`, `nosniff`, `Referrer-Policy` e `Permissions-Policy` (`next.config.mjs`); a API envia `nosniff` e não expõe `X-Powered-By`.
+- **Seed não destrutivo**: `prisma/seed.ts` só cria serviços, segmentos e notícias quando a tabela está vazia e nunca apaga orçamentos.
 - **CORS configurado**: `credentials: true` com origin explícita (sem wildcard `*`).
 - **Sem credenciais no código**: senha do admin definida exclusivamente via variável de ambiente `ADMIN_PASSWORD`; chave JWT via `JWT_SECRET` (ambas obrigatórias, sem fallback hardcoded).
 
-> ⚠️ **Para produção com domínios distintos** (frontend Vercel ≠ backend): altere `sameSite: 'lax'` para `sameSite: 'none'` em [`backend/src/auth/auth.controller.ts`](backend/src/auth/auth.controller.ts) e garanta que `secure: true` esteja sempre ativo.
+> **Não** troque `sameSite` para `'none'`: com o repasse `/api` o cookie já é do mesmo site, e `vercel.app` é sufixo público (dois projetos `.vercel.app` são sites diferentes para o navegador).
+
+### Passos na Vercel
+
+1. Gerar um segredo: `openssl rand -hex 32`.
+2. **Projeto do frontend**: criar `BACKEND_URL` com o endereço do backend, sem `/api` no fim (ex.: `https://soberana-backend.vercel.app`), e `PROXY_SECRET` com o segredo. `NEXT_PUBLIC_API_URL` não é mais usada e pode ser removida. Sem `BACKEND_URL` ou `PROXY_SECRET` o build na Vercel falha de propósito. Mudar qualquer variável exige novo deploy.
+3. **Projeto do backend**: `PROXY_SECRET` com **o mesmo** segredo, `FRONTEND_URL` com o endereço do site, `NODE_ENV=production`, `JWT_SECRET` longo e aleatório.
+4. (Recomendado) Regra de Rate Limiting no Firewall da Vercel, como descrito acima.
 
 ### Variáveis de ambiente obrigatórias (backend)
 
@@ -141,6 +153,8 @@ A autenticação do `/admin` utiliza cookies **HTTP-only** com criptografia TLS 
 | `ADMIN_PASSWORD` | Senha forte do usuário admin | **Sim** (seed falha se não definida) |
 | `DATABASE_URL` | Conexão PostgreSQL | Sim |
 | `FRONTEND_URL` | Origin permitida no CORS | Sim |
+| `PROXY_SECRET` | Segredo compartilhado com o frontend; faz a API confiar no IP do visitante | Sim, em produção |
+| `NODE_ENV` | `production` em produção (ativa `Secure` no cookie e oculta erros 500) | Sim, em produção |
 
 ## Responsividade e UX
 
@@ -207,5 +221,7 @@ git push origin main
 | Variável | Descrição | Exemplo |
 |----------|-----------|---------|
 | `NEXT_PUBLIC_GA_ID` | ID de medição do Google Analytics 4 | `G-XXXXXXXXXX` |
+| `BACKEND_URL` | Endereço do backend, sem `/api` (usado pelo repasse e pelo servidor) | `https://soberana-backend.vercel.app` |
+| `PROXY_SECRET` | Mesmo segredo configurado no backend | `openssl rand -hex 32` |
 
 Adicione essa variável em **Settings > Environment Variables** no painel da Vercel. O componente `<GoogleAnalytics>` só é renderizado quando a variável está definida, evitando erros em ambientes sem configuração.

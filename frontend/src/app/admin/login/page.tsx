@@ -2,8 +2,9 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { getApiBase } from '@/lib/api-base';
 
-const API_BASE = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:3333/api';
+
 
 export default function AdminLoginPage() {
 	const [email, setEmail] = useState('');
@@ -18,7 +19,7 @@ export default function AdminLoginPage() {
  setError('');
 
  try {
-		const res = await fetch(`${API_BASE}/auth/login`, {
+		const res = await fetch(`${getApiBase()}/auth/login`, {
 			method: 'POST',
 			credentials: 'include',
 			headers: { 'Content-Type': 'application/json' },

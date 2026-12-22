@@ -443,8 +443,10 @@ nav .btn {
   align-items: center;
   position: relative;
   z-index: 1;
+  width: 100%;
+  margin-inline: 0;
   padding-top: calc(var(--header-h) + clamp(0rem, 1.5vw, 0.875rem));
-  padding-inline: max(1rem, calc((100% - 1200px) / 2 + 1rem));
+  padding-inline: 16px;
 }
 
 .eyebrow {
@@ -458,6 +460,10 @@ nav .btn {
 
 .hero .eyebrow {
   color: var(--gold);
+}
+
+.hero h1 {
+  max-width: 24ch;
 }
 
 h1 {
@@ -502,7 +508,7 @@ h1 em {
   }
 
   .hero .w {
-    padding-inline: 1rem;
+    padding-inline: 16px;
   }
 
   h1 {
@@ -1149,351 +1155,370 @@ h2 {
   font-size: clamp(0.95rem, 2vw, 1.05rem);
 }
 
-/* --- Carrossel 3D (mobile) --- */
-.carousel-scene {
-  perspective: 1000px;
-  overflow: hidden;
-  padding: 1.5rem 0 2.5rem;
-  position: relative;
-  display: none;
+/* --- Cards de serviços: foto como marca-d'água sob o azul da marca --- */
+.svc-grid {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.carousel-ring {
+.svc {
   position: relative;
-  width: 280px;
-  height: 180px;
-  margin: 0 auto;
-  transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.c-face {
-  position: absolute;
-  width: 260px;
-  height: 160px;
-  left: 10px;
-  top: 10px;
-  background: var(--brand);
-  border: 1px solid #3d4ca3;
-  border-radius: 0.9rem;
-  padding: 1.25rem;
+  isolation: isolate;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.4rem;
+  align-items: flex-end;
+  height: 100%;
+  min-height: 210px;
+  padding: 1.25rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--brand);
+  color: #fff;
   text-decoration: none;
-  color: #fff;
-  backface-visibility: hidden;
-  cursor: pointer;
-  transition: opacity 0.3s, filter 0.3s;
 }
 
-.c-face svg {
-  width: 1.875rem;
-  height: 1.875rem;
-  stroke: var(--gold);
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.svc:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 
-.c-face h3 {
+.svc-photo {
+  z-index: -2;
+  object-fit: cover;
+  filter: grayscale(1);
+  mix-blend-mode: luminosity;
+  opacity: 0.5;
+}
+
+/* Escurece só a base, onde fica o texto */
+.svc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(26, 35, 69, 0.05) 10%, rgba(26, 35, 69, 0.85) 75%);
+}
+
+/* Ajustes por foto: enquadramento e brilho */
+.svc-vigilancia .svc-photo {
+  object-position: 50% 70%;
+  transform: scaleX(-1);
+}
+
+.svc-portaria .svc-photo {
+  object-position: 80% 20%;
+}
+
+.svc-eventos .svc-photo {
+  object-position: 80% 60%;
+  opacity: 0.42;
+}
+
+.svc-escolta .svc-photo {
+  object-position: 50% 8%;
+  filter: grayscale(1) brightness(1.5);
+}
+
+.svc-seguranca-pessoal .svc-photo {
+  object-position: 30% 22%;
+}
+
+.svc-limpeza .svc-photo {
+  object-position: 50% 15%;
+}
+
+.svc-text h3 {
   margin: 0;
+  color: #fff;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+/* Traço dourado, o mesmo dos selos */
+.svc-text h3::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin: 0.65rem 0 0.55rem;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.svc-text p {
+  margin: 0;
+  color: #e3e8fb;
   font-size: 1rem;
-  color: #fff;
 }
 
-.c-face p {
-  margin: 0;
-  color: #d6dcf5;
-  font-size: 0.95rem;
+.svc-more ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  color: #e3e8fb;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
-.c-face i {
-  font-style: normal;
+.svc-cta {
+  display: inline-block;
+  margin-top: 0.6rem;
   color: var(--gold);
   font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.carousel-hint {
-  text-align: center;
-  color: var(--body);
-  font-size: 0.8rem;
-  margin-top: 0.6rem;
-  display: none;
-}
-
-/* --- Grid de serviços (desktop) --- */
-.service-grid {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .carousel-scene {
-    display: block;
-  }
-
-  .carousel-hint {
-    display: block;
-  }
-
-  #servicos .sub2 {
-    display: none;
-  }
 }
 
 @media (min-width: 768px) {
-  .service-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin-top: 2rem;
-    padding: 0 1rem;
+  .svc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .service-grid .c-face {
-    position: static;
-    width: 100%;
-    height: auto;
-    min-height: 220px;
-    left: auto;
-    top: auto;
-    transform: none;
-    backface-visibility: visible;
-    opacity: 1;
-    filter: none;
-    pointer-events: auto;
-    border-radius: 0.75rem;
-    background: linear-gradient(180deg, #1e2547 0%, #191E3B 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-top: 3px solid var(--gold);
-    padding: 2rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    cursor: pointer;
-    text-decoration: none;
+  .svc-item:first-child,
+  .svc-item:last-child:nth-child(even) {
+    grid-column: span 2;
   }
 
-  .service-grid .c-face:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-    border-color: var(--gold);
-    border-top-color: var(--gold);
+  .svc {
+    min-height: 240px;
+    padding: 1.5rem;
   }
 
-  .c-face-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-bottom: 0.75rem;
+  .svc-item:first-child .svc {
+    min-height: 320px;
   }
 
-  .service-grid .c-face svg {
-    width: 2.25rem;
-    height: 2.25rem;
-    stroke: var(--gold);
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
-  }
-
-  .c-badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--bg);
-    background: var(--gold);
-    padding: 0.2rem 0.6rem;
-    border-radius: 1rem;
-    white-space: nowrap;
-  }
-
-  .service-grid .c-face h3 {
-    margin: 0 0 0.4rem 0;
-    font-size: 1.15rem;
-    color: #fff;
-    line-height: 1.3;
-  }
-
-  .service-grid .c-face .c-desc {
-    margin: 0 0 0.75rem 0;
-    color: #d6dcf5;
-    font-size: 0.9rem;
-    line-height: 1.5;
-  }
-
-  .c-bullets {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .c-bullets li {
-    font-size: 0.875rem;
-    color: #b8c3e5;
-    line-height: 1.4;
-    padding-left: 1rem;
-    position: relative;
-  }
-
-  .c-bullets li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.45em;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-
-  .service-grid .c-face i {
-    display: none;
-  }
-
-  .carousel-hint {
-    display: none !important;
-  }
-
-  #servicos .sub2 {
-    display: none;
+  .svc-item:first-child h3 {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
   }
 }
 
 @media (min-width: 1024px) {
-  .service-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+  .svc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .svc-item:last-child:nth-child(even) {
+    grid-column: auto;
+  }
+
+  .svc-item.svc-wide {
+    grid-column: span 2;
+  }
+
+  .svc-item.svc-full {
+    grid-column: 1 / -1;
   }
 }
 
-/* --- Segmentos (cards escuros sobre fundo claro) --- */
-.seg {
-  display: grid;
-  gap: 1rem;
-  grid-template-columns: 1fr;
+/* Com mouse: os tópicos e o convite abrem ao apontar para o card, e a foto ganha cor.
+   No toque fica tudo visível, porque não há como apontar. */
+@media (hover: hover) and (pointer: fine) {
+  .svc-more {
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+
+  .svc-more > div {
+    overflow: hidden;
+  }
+
+  .svc:hover .svc-more,
+  .svc:focus-visible .svc-more {
+    grid-template-rows: 1fr;
+  }
+
+  .svc:hover .svc-photo,
+  .svc:focus-visible .svc-photo {
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: 0.85;
+  }
+
+  .svc:hover::before,
+  .svc:focus-visible::before {
+    background: linear-gradient(180deg, rgba(26, 35, 69, 0.3) 0%, rgba(26, 35, 69, 0.92) 65%);
+  }
 }
 
-.seg article {
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(180deg, #1e2950, #1a2345 55%);
-  border: 1px solid #3a4580;
-  border-left: 5px solid var(--sky);
-  border-radius: 0.75rem;
-  padding: 1.5rem;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 16px rgba(6, 12, 32, 0.18);
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-}
-
-.seg article:hover,
-.seg article:focus-within {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 18px 38px rgba(6, 12, 32, 0.28);
-  border-color: #4b5999;
-  border-left-color: var(--acc);
+@media (hover: none), (pointer: coarse) {
+  .svc-more ul {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .seg article:hover {
-    transform: translateY(-5px);
+  .svc-more {
+    transition: grid-template-rows 0.25s ease;
+  }
+
+  .svc-photo {
+    transition: opacity 0.25s ease;
   }
 }
 
+/* --- Segmentos: foto do lugar em cor natural, texto num card claro ---
+   Os cards de serviços logo acima mostram pessoas sobre azul; estes mostram lugares. */
+.seg {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.seg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  border-radius: 0.75rem;
+  background: var(--card-bg);
+}
+
+/* Sem position aqui: o link do título precisa se estender até o .seg-card */
+.seg-photo {
+  display: flex;
+  align-items: flex-end;
+  height: 260px;
+  padding: 1.25rem 1.375rem;
+  background: var(--brand);
+}
+
+.seg-img {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 260px;
+}
+
+.seg-img img {
+  object-fit: cover;
+}
+
+.seg-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(26, 35, 69, 0) 35%, rgba(26, 35, 69, 0.92) 92%);
+}
+
+.seg-photo h3 {
+  z-index: 1;
+  margin: 0;
+  color: #fff;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.seg-empresas-e-industrias img { object-position: 50% 30%; }
+.seg-condominios img { object-position: 62% 60%; }
+.seg-eventos img { object-position: 50% 85%; }
+.seg-representacoes-diplomaticas img { object-position: 45% 40%; }
+
+/* O link do título cobre o card inteiro */
+.seg-photo a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.seg-photo a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.seg-card:focus-within {
+  outline: 3px solid var(--link);
+  outline-offset: 3px;
+}
+
+.seg-photo a:focus-visible {
+  outline: none;
+}
+
+.seg-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.375rem 1.25rem;
+}
+
+/* Fio dourado entre a foto e o texto; corre o card inteiro ao apontar */
+.seg-body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--gold);
+  transform: scaleX(0.22);
+  transform-origin: left;
+}
+
+.seg-card:hover .seg-body::before,
+.seg-card:focus-within .seg-body::before {
+  transform: scaleX(1);
+}
+
+.seg-body p {
+  margin: 0 0 1rem;
+  color: var(--body);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Exemplos: linhas, não etiquetas, para não parecerem botões */
+.seg-list {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+}
+
+.seg-list li {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--card-border);
+  color: var(--heading);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.seg-cta {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--card-border);
+  color: var(--link);
+  font-weight: 700;
+}
+
+.seg-card:hover .seg-cta {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .seg-body::before {
+    transition: transform 0.35s ease;
+  }
+}
+
+/* Ícone usado no topo da página de cada segmento */
 .seg-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 3.5rem;
   height: 3.5rem;
-  margin-bottom: 1.15rem;
+  border: 1px solid;
   border-radius: 0.875rem;
-  background: linear-gradient(160deg, rgba(92, 200, 255, 0.24), rgba(43, 58, 145, 0.35));
-  border: 1px solid rgba(92, 200, 255, 0.38);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 6px 14px rgba(6, 12, 32, 0.28);
-  color: #bfe7ff;
-  transition: color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.seg article:hover .seg-icon,
-.seg article:focus-within .seg-icon {
-  color: #fff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 8px 20px rgba(92, 200, 255, 0.22);
 }
 
 .seg-icon svg {
   width: 1.75rem;
   height: 1.75rem;
-}
-
-.seg h3 {
-  margin: 0 0 0.5rem;
-  font-size: clamp(1.1rem, 3vw, 1.35rem);
-  color: #fff;
-}
-
-.seg p {
-  color: #d6dcf5;
-  margin: 0 0 1rem;
-  font-size: clamp(0.9rem, 2vw, 1rem);
-}
-
-/* Sub-segmentos: os exemplos que fazem o visitante se reconhecer no card */
-.seg-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-}
-
-.seg-tags li {
-  padding: 0.2rem 0.55rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-  background: rgba(92, 200, 255, 0.08);
-  color: #c9d3f2;
-  font-size: 0.875rem;
-  line-height: 1.5;
-}
-
-.seg-link {
-  margin-top: auto;
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.5rem 0.95rem;
-  border: 1px solid rgba(92, 200, 255, 0.35);
-  border-radius: 999px;
-  color: var(--acc);
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.seg-link:hover {
-  background: var(--sky);
-  border-color: var(--sky);
-  color: #0d1730;
-}
-
-.seg-link:focus-visible {
-  outline: 2px solid var(--acc);
-  outline-offset: 3px;
 }
 
 /* --- Página de um segmento (/segmentos/[slug]) ---
@@ -2024,10 +2049,9 @@ footer {
 
 .seals .w {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem 2rem;
+  gap: 1rem;
 }
 
 .seals-list {
@@ -2035,36 +2059,66 @@ footer {
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem 1.5rem;
-  flex: 1 1 40rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 3.5rem 2rem;
+  width: 100%;
 }
 
 .seal {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  color: var(--gold);
-}
-
-.seal span {
+  position: relative;
   display: flex;
   flex-direction: column;
-  line-height: 1.3;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 150px;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+}
+
+/* Desenho grande e bem claro atrás do texto, como marca-d'água */
+.seal-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  transform: translate(-50%, -50%);
+  fill: var(--link);
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .seal-mark {
+  opacity: 0.14;
+}
+
+.seal strong,
+.seal small {
+  position: relative;
 }
 
 .seal strong {
   color: var(--heading);
-  font-size: 1rem;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+/* Traço dourado curto entre o título e a descrição */
+.seal strong::after {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 3px;
+  margin: 0.7rem auto 0.45rem;
+  border-radius: 2px;
+  background: var(--gold);
 }
 
 .seal small {
   color: var(--body);
-  font-size: 0.875rem;
-}
-
-:root[data-theme="light"] .seal {
-  color: var(--brand);
+  font-size: 0.9375rem;
 }
 
 .seals-more {
@@ -2081,31 +2135,12 @@ footer {
 
 @media (min-width: 640px) {
   .seals-list {
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-}
 
-/* Logo oficial no selo: versão clara ou escura conforme o tema */
-.seal-logo {
-  display: inline-flex;
-  align-items: center;
-  height: 32px;
-  flex-shrink: 0;
-}
-
-.seal-logo img {
-  height: 32px;
-  width: auto;
-  max-width: none;
-}
-
-.seal-logo-dark,
-:root[data-theme="dark"] .seal-logo-light {
-  display: none;
-}
-
-:root[data-theme="dark"] .seal-logo-dark {
-  display: block;
+  .seal-mark {
+    height: 125%;
+  }
 }
 
 /* Cabeçalho mais baixo ao rolar a página, no desktop */
@@ -2204,7 +2239,7 @@ footer {
 
   /* Card que sobra sozinho na última linha ocupa a linha inteira.
      Vale para qualquer quantidade ímpar de segmentos vindos da API. */
-  .seg article:last-child:nth-child(odd) {
+  .seg-card:last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 
@@ -2375,19 +2410,23 @@ footer {
     display: none;
   }
 
-  /* Segmentos: os três cards lado a lado, sem card órfão na última linha */
+  /* Segmentos: dois por linha até 1279px (quatro segmentos = 2 x 2) */
   .seg {
     gap: 1.5rem;
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .seg article:last-child:nth-child(odd) {
-    grid-column: auto;
   }
 }
 
 /* 5. Telas Grandes (a partir de 1280px) */
 @media (min-width: 1280px) {
+  /* Segmentos: os quatro lado a lado */
+  .seg {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .seg-card:last-child:nth-child(odd) {
+    grid-column: auto;
+  }
+
   .w {
     width: min(1280px, 100% - 3rem);
   }
@@ -2483,15 +2522,83 @@ footer {
 }
 
 /* --- Página Institucional --- */
+/* Páginas de coluna estreita: o fundo ocupa a tela toda e só o conteúdo é limitado */
+.page-narrow {
+  --page-w: 800px;
+  padding: 4rem max(1rem, (100% - var(--page-w)) / 2);
+}
+
+.page-narrow-wide {
+  --page-w: 900px;
+}
+
+.page-narrow h1 {
+  margin-inline: auto;
+  color: var(--heading);
+  font-size: clamp(1.875rem, 4.2vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-shadow: none;
+}
+
+/* Topo das páginas internas. O cabeçalho é sticky e já ocupa o próprio espaço,
+   então aqui não se soma --header-h. */
 .inst-hero {
-  padding: calc(var(--header-h) + 1.5rem) 0 2rem;
-  background: #2a4a8a;
-  text-align: center;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  padding: 3rem 0 2.25rem;
+  background: var(--brand);
 }
 
 .inst-hero h1 {
+  max-width: 22ch;
+  margin: 0;
   color: #fff;
-  margin-top: 0.5rem;
+  font-size: clamp(1.875rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  text-shadow: none;
+}
+
+.inst-hero .eyebrow {
+  color: #fff;
+}
+
+/* Mesmo traço dourado dos cards */
+.inst-hero .w::after {
+  content: '';
+  display: block;
+  width: 64px;
+  height: 4px;
+  margin-top: 1.25rem;
+  background: var(--gold);
+}
+
+.inst-hero.has-photo {
+  min-height: clamp(260px, 38vw, 420px);
+}
+
+.inst-hero-photo {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+
+/* Azul fechado do lado do texto, foto aberta do outro */
+.inst-hero.has-photo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(26, 35, 69, 0.94) 25%, rgba(26, 35, 69, 0.15) 85%);
+}
+
+@media (max-width: 767px) {
+  .inst-hero.has-photo::before {
+    background: linear-gradient(180deg, rgba(26, 35, 69, 0.2) 0%, rgba(26, 35, 69, 0.94) 75%);
+  }
 }
 
 .inst-split {
@@ -2508,7 +2615,7 @@ footer {
 }
 
 .inst-text h2 {
-  color: var(--gold);
+  color: var(--heading);
   margin-bottom: 1rem;
 }
 

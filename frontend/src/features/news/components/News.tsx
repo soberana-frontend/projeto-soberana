@@ -1,4 +1,4 @@
-import { getNews } from '@/lib/api-client';
+import { getNews } from '@/lib/content';
 import type { NewsItem } from '@/lib/types';
 
 export default async function News() {

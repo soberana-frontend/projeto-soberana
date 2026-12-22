@@ -1,12 +1,12 @@
 import CtaBanner from '@/components/ui/CtaBanner';
 import { Hero, Stats } from '@/features/hero';
 import { CredentialCards, SealStrip } from '@/features/credentials';
-import { ServicesCarousel } from '@/features/services';
+import { ServiceCards } from '@/features/services';
 import { Segments } from '@/features/segments';
 import { Team, Leadership } from '@/features/team';
 import { News } from '@/features/news';
 import { SocialAction } from '@/features/social';
-import { getServices } from '@/lib/api-client';
+import { getServices } from '@/lib/content';
 import { SHOW_LEADERSHIP, SHOW_NEWS, SHOW_SOCIAL_ACTION } from '@/lib/content-flags';
 
 export default async function Home() {
@@ -19,7 +19,7 @@ export default async function Home() {
 				<Stats />
 				<SealStrip />
 				<CredentialCards />
-				<ServicesCarousel services={services} />
+				<ServiceCards services={services} />
 				<Segments />
 				<Team />
 				{SHOW_LEADERSHIP && <Leadership />}

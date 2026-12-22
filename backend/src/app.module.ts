@@ -1,5 +1,4 @@
 import { Module } from '@nestjs/common';
-import { ThrottlerModule, ThrottlerGuard } from '@nestjs/throttler';
 import { APP_GUARD } from '@nestjs/core';
 import { AppController } from './app.controller.js';
 import { AppService } from './app.service.js';
@@ -10,13 +9,10 @@ import { BudgetModule } from './budget/budget.module.js';
 import { JobApplicationsModule } from './job-applications/job-applications.module.js';
 import { AuthModule } from './auth/auth.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { ClientIpThrottlerGuard } from './common/guards/client-ip-throttler.guard.js';
 
 @Module({
   imports: [
-    ThrottlerModule.forRoot([{
-      ttl: 60000,
-      limit: 20,
-    }]),
     PrismaModule,
     AuthModule,
     ServicesModule,
@@ -30,7 +26,7 @@ import { PrismaModule } from './prisma/prisma.module.js';
     AppService,
     {
       provide: APP_GUARD,
-      useClass: ThrottlerGuard,
+      useClass: ClientIpThrottlerGuard,
     },
   ],
 })

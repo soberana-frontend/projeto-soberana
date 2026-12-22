@@ -1,5 +1,5 @@
 import { Controller, Get, Post, Patch, Param, Body, Query, UseGuards } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
+import { Throttle } from '../common/throttle.decorator.js';
 import { JobApplicationsService } from './job-applications.service.js';
 import { CreateJobApplicationDto } from './job-applications.dto.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';

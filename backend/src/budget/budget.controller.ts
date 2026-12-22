@@ -1,5 +1,5 @@
 import { Controller, Get, Post, Patch, Param, Body, Query, UseGuards } from '@nestjs/common';
-import { Throttle } from '@nestjs/throttler';
+import { Throttle } from '../common/throttle.decorator.js';
 import { BudgetService } from './budget.service.js';
 import { CreateBudgetDto } from './budget.dto.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';

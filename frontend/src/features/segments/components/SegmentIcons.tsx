@@ -45,6 +45,18 @@ function Eventos() {
 	);
 }
 
+function Diplomatico() {
+	return (
+		<svg {...SVG}>
+			<path d="M12 2.5v3.2" />
+			<path d="M12 2.5h4l-1 1.2 1 1.3h-4" />
+			<path d="M3.5 10L12 6l8.5 4z" />
+			<path d="M6 10.5v7M10 10.5v7M14 10.5v7M18 10.5v7" />
+			<path d="M3 20.5h18" />
+		</svg>
+	);
+}
+
 function Escudo() {
 	return (
 		<svg {...SVG}>
@@ -58,6 +70,7 @@ const POR_TITULO: Record<string, ReactNode> = {
 	'empresas e industrias': <Empresas />,
 	condominios: <Condominios />,
 	eventos: <Eventos />,
+	'representacoes diplomaticas': <Diplomatico />,
 };
 
 /**

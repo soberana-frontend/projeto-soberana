@@ -34,22 +34,33 @@ async function main() {
  { title: 'Escolta', description: 'Deslocamentos e cargas seguras', icon: 'route' },
  { title: 'Eventos', description: 'Controle de público e segurança', icon: 'users' },
  { title: 'Segurança pessoal', description: 'Proteção para pessoas e famílias', icon: 'user-shield' },
+ { title: 'Limpeza', description: 'Empresas e condomínios', icon: 'building' },
 	];
 
-	await prisma.service.deleteMany();
-	await prisma.service.createMany({ data: services });
-	console.log(`✅ ${services.length} serviços inseridos`);
+	if ((await prisma.service.count()) === 0) {
+		await prisma.service.createMany({ data: services });
+		console.log(`✅ ${services.length} serviços inseridos`);
+	} else {
+		console.log('ℹ️ Serviços já existem, nada foi alterado');
+	}
 
 	// --- Segments ---
 	const segments = [
  { title: 'Empresas e indústrias', description: 'Proteção do patrimônio, controle de acesso e rondas para operações de qualquer porte.' },
  { title: 'Condomínios', description: 'Portaria, controle de visitantes e monitoramento para moradores e administração.' },
  { title: 'Eventos', description: 'Equipe dimensionada para o público e para o local, do planejamento ao encerramento.' },
+ { title: 'Representações diplomáticas', description: 'Controle de acesso com protocolo, vigilância de sedes e residências e apoio a eventos oficiais.' },
 	];
 
-	await prisma.segment.deleteMany();
-	await prisma.segment.createMany({ data: segments });
-	console.log(`✅ ${segments.length} segmentos inseridos`);
+	// Cria só os segmentos que ainda não existem (pelo título); nunca altera nem apaga os existentes
+	const existingTitles = new Set((await prisma.segment.findMany({ select: { title: true } })).map((seg) => seg.title));
+	const missingSegments = segments.filter((seg) => !existingTitles.has(seg.title));
+	if (missingSegments.length > 0) {
+		await prisma.segment.createMany({ data: missingSegments });
+		console.log(`✅ ${missingSegments.length} segmento(s) inserido(s): ${missingSegments.map((seg) => seg.title).join(', ')}`);
+	} else {
+		console.log('ℹ️ Todos os segmentos já existem, nada foi alterado');
+	}
 
 	// --- News ---
 	const news = [
@@ -58,13 +69,12 @@ async function main() {
  { title: '[Título da notícia]', summary: 'Resumo curto.', date: '[data]', featured: false },
 	];
 
-	await prisma.news.deleteMany();
-	await prisma.news.createMany({ data: news });
-	console.log(`✅ ${news.length} notícias inseridas`);
-
-	// --- Budget (limpa tabela, não insere dados fixos) ---
-	await prisma.budget.deleteMany();
-	console.log('✅ Tabela de orçamentos limpa');
+	if ((await prisma.news.count()) === 0) {
+		await prisma.news.createMany({ data: news });
+		console.log(`✅ ${news.length} notícias inseridas`);
+	} else {
+		console.log('ℹ️ Notícias já existem, nada foi alterado');
+	}
 
 	console.log('🎉 Seed concluído com sucesso!');
 	console.log(`ℹ️ Usuário admin criado/atualizado: ${adminEmail}`);

@@ -1,7 +1,8 @@
 const CHECKLIST: string[] = [
-	'Uniforme e identificação padronizados',
-	'Comunicação por rádio com a central',
-	'Supervisão e relatórios de ocorrência',
+	'Formação e reciclagem homologadas pela Polícia Federal',
+	'Uniforme e identificação visíveis em todos os postos',
+	'Contato por rádio com a central durante todo o turno',
+	'Supervisão em campo e registro de cada ocorrência',
 ];
 
 export default function Team() {
@@ -10,7 +11,7 @@ export default function Team() {
 			<div className="w split">
 				<div style={{ flex: 1 }}>
 					<p className="eyebrow">Nossa equipe</p>
-					<h2>Profissionais preparados para cada turno</h2>
+					<h2>Vigilantes formados, supervisionados e identificados</h2>
 					<ul className="ck">
 						{CHECKLIST.map((item) => (
 							<li key={item}>{item}</li>
