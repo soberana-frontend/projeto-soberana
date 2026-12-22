@@ -17,7 +17,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 	if (pathname === '/admin/login') return <>{children}</>;
 
 	return (
- <div style={{ display: 'flex', minHeight: '100vh' }}>
+ <div className="form-dark" style={{ display: 'flex', minHeight: '100vh' }}>
  <aside style={{ width: '250px', background: 'var(--surf)', borderRight: '1px solid var(--line)', padding: '1.5rem' }}>
  <h2 style={{ color: 'var(--gold)', marginBottom: '2rem', fontSize: '1.2rem' }}>Painel Soberana</h2>
  <nav>

@@ -29,6 +29,7 @@ const POSITIONS = [
 	{ value: 'escolta', label: 'Escolta armada' },
 	{ value: 'eventos', label: 'Segurança de eventos' },
 	{ value: 'seguranca-pessoal', label: 'Segurança pessoal' },
+	{ value: 'limpeza', label: 'Limpeza' },
 	{ value: 'administrativo', label: 'Administrativo' },
 ];
 

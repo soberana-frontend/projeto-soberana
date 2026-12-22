@@ -1155,234 +1155,206 @@ h2 {
   font-size: clamp(0.95rem, 2vw, 1.05rem);
 }
 
-/* --- Carrossel 3D (mobile) --- */
-.carousel-scene {
-  perspective: 1000px;
-  overflow: hidden;
-  padding: 1.5rem 0 2.5rem;
-  position: relative;
-  display: none;
+/* --- Cards de serviços: foto como marca-d'água sob o azul da marca --- */
+.svc-grid {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.carousel-ring {
+.svc {
   position: relative;
-  width: 280px;
-  height: 180px;
-  margin: 0 auto;
-  transform-style: preserve-3d;
-  transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
-.c-face {
-  position: absolute;
-  width: 260px;
-  height: 160px;
-  left: 10px;
-  top: 10px;
-  background: var(--brand);
-  border: 1px solid #3d4ca3;
-  border-radius: 0.9rem;
-  padding: 1.25rem;
+  isolation: isolate;
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.4rem;
+  align-items: flex-end;
+  height: 100%;
+  min-height: 210px;
+  padding: 1.25rem;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: var(--brand);
+  color: #fff;
   text-decoration: none;
-  color: #fff;
-  backface-visibility: hidden;
-  cursor: pointer;
-  transition: opacity 0.3s, filter 0.3s;
 }
 
-.c-face svg {
-  width: 1.875rem;
-  height: 1.875rem;
-  stroke: var(--gold);
-  fill: none;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.svc:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
 }
 
-.c-face h3 {
+.svc-photo {
+  z-index: -2;
+  object-fit: cover;
+  filter: grayscale(1);
+  mix-blend-mode: luminosity;
+  opacity: 0.5;
+}
+
+/* Escurece só a base, onde fica o texto */
+.svc::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(26, 35, 69, 0.05) 10%, rgba(26, 35, 69, 0.85) 75%);
+}
+
+/* Ajustes por foto: enquadramento e brilho */
+.svc-vigilancia .svc-photo {
+  object-position: 50% 70%;
+  transform: scaleX(-1);
+}
+
+.svc-portaria .svc-photo {
+  object-position: 80% 20%;
+}
+
+.svc-eventos .svc-photo {
+  object-position: 80% 60%;
+  opacity: 0.42;
+}
+
+.svc-escolta .svc-photo {
+  object-position: 50% 8%;
+  filter: grayscale(1) brightness(1.5);
+}
+
+.svc-seguranca-pessoal .svc-photo {
+  object-position: 30% 22%;
+}
+
+.svc-limpeza .svc-photo {
+  object-position: 50% 15%;
+}
+
+.svc-text h3 {
   margin: 0;
+  color: #fff;
+  font-size: 1.375rem;
+  line-height: 1.2;
+}
+
+/* Traço dourado, o mesmo dos selos */
+.svc-text h3::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin: 0.65rem 0 0.55rem;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.svc-text p {
+  margin: 0;
+  color: #e3e8fb;
   font-size: 1rem;
-  color: #fff;
 }
 
-.c-face p {
-  margin: 0;
-  color: #d6dcf5;
-  font-size: 0.95rem;
+.svc-more ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  color: #e3e8fb;
+  font-size: 0.9375rem;
+  line-height: 1.6;
 }
 
-.c-face i {
-  font-style: normal;
+.svc-cta {
+  display: inline-block;
+  margin-top: 0.6rem;
   color: var(--gold);
   font-weight: 700;
-  font-size: 0.9rem;
-}
-
-.carousel-hint {
-  text-align: center;
-  color: var(--body);
-  font-size: 0.8rem;
-  margin-top: 0.6rem;
-  display: none;
-}
-
-/* --- Grid de serviços (desktop) --- */
-.service-grid {
-  display: none;
-}
-
-@media (max-width: 767px) {
-  .carousel-scene {
-    display: block;
-  }
-
-  .carousel-hint {
-    display: block;
-  }
-
-  #servicos .sub2 {
-    display: none;
-  }
 }
 
 @media (min-width: 768px) {
-  .service-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-    margin-top: 2rem;
-    padding: 0 1rem;
+  .svc-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .service-grid .c-face {
-    position: static;
-    width: 100%;
-    height: auto;
-    min-height: 220px;
-    left: auto;
-    top: auto;
-    transform: none;
-    backface-visibility: visible;
-    opacity: 1;
-    filter: none;
-    pointer-events: auto;
-    border-radius: 0.75rem;
-    background: linear-gradient(180deg, #1e2547 0%, #191E3B 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-top: 3px solid var(--gold);
-    padding: 2rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
-    cursor: pointer;
-    text-decoration: none;
+  .svc-item:first-child,
+  .svc-item:last-child:nth-child(even) {
+    grid-column: span 2;
   }
 
-  .service-grid .c-face:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
-    border-color: var(--gold);
-    border-top-color: var(--gold);
+  .svc {
+    min-height: 240px;
+    padding: 1.5rem;
   }
 
-  .c-face-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    margin-bottom: 0.75rem;
+  .svc-item:first-child .svc {
+    min-height: 320px;
   }
 
-  .service-grid .c-face svg {
-    width: 2.25rem;
-    height: 2.25rem;
-    stroke: var(--gold);
-    fill: none;
-    stroke-width: 1.8;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    flex-shrink: 0;
-  }
-
-  .c-badge {
-    display: inline-block;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--bg);
-    background: var(--gold);
-    padding: 0.2rem 0.6rem;
-    border-radius: 1rem;
-    white-space: nowrap;
-  }
-
-  .service-grid .c-face h3 {
-    margin: 0 0 0.4rem 0;
-    font-size: 1.15rem;
-    color: #fff;
-    line-height: 1.3;
-  }
-
-  .service-grid .c-face .c-desc {
-    margin: 0 0 0.75rem 0;
-    color: #d6dcf5;
-    font-size: 0.9rem;
-    line-height: 1.5;
-  }
-
-  .c-bullets {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-  }
-
-  .c-bullets li {
-    font-size: 0.875rem;
-    color: #b8c3e5;
-    line-height: 1.4;
-    padding-left: 1rem;
-    position: relative;
-  }
-
-  .c-bullets li::before {
-    content: '';
-    position: absolute;
-    left: 0;
-    top: 0.45em;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--gold);
-  }
-
-  .service-grid .c-face i {
-    display: none;
-  }
-
-  .carousel-hint {
-    display: none !important;
-  }
-
-  #servicos .sub2 {
-    display: none;
+  .svc-item:first-child h3 {
+    font-size: clamp(2rem, 3.6vw, 2.75rem);
   }
 }
 
 @media (min-width: 1024px) {
-  .service-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+  .svc-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .svc-item:last-child:nth-child(even) {
+    grid-column: auto;
+  }
+
+  .svc-item.svc-wide {
+    grid-column: span 2;
+  }
+
+  .svc-item.svc-full {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Com mouse: os tópicos e o convite abrem ao apontar para o card, e a foto ganha cor.
+   No toque fica tudo visível, porque não há como apontar. */
+@media (hover: hover) and (pointer: fine) {
+  .svc-more {
+    display: grid;
+    grid-template-rows: 0fr;
+  }
+
+  .svc-more > div {
+    overflow: hidden;
+  }
+
+  .svc:hover .svc-more,
+  .svc:focus-visible .svc-more {
+    grid-template-rows: 1fr;
+  }
+
+  .svc:hover .svc-photo,
+  .svc:focus-visible .svc-photo {
+    filter: none;
+    mix-blend-mode: normal;
+    opacity: 0.85;
+  }
+
+  .svc:hover::before,
+  .svc:focus-visible::before {
+    background: linear-gradient(180deg, rgba(26, 35, 69, 0.3) 0%, rgba(26, 35, 69, 0.92) 65%);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .svc-more ul {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .svc-more {
+    transition: grid-template-rows 0.25s ease;
+  }
+
+  .svc-photo {
+    transition: opacity 0.25s ease;
   }
 }
 

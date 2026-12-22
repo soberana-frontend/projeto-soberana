@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { adminFetch } from '@/lib/admin-api';
+import { serviceLabel } from '@/features/services/service-catalog';
 
 interface Budget {
 	id: number;
@@ -83,11 +84,12 @@ export default function AdminBudgetsPage() {
  <tr><td colSpan={6} style={{ padding: '2rem', textAlign: 'center', color: 'var(--mut)' }}>Nenhum orçamento recebido.</td></tr>
  ) : (
  budgets.map((b) => (
- <tr key={b.id} style={{ borderBottom: '1px solid var(--border)' }}>
+ <Fragment key={b.id}>
+ <tr>
  <td style={{ padding: '0.75rem' }}>{new Date(b.createdAt).toLocaleDateString('pt-BR')}</td>
  <td style={{ padding: '0.75rem' }}>{b.name}</td>
  <td style={{ padding: '0.75rem' }}>{b.email}</td>
- <td style={{ padding: '0.75rem' }}>{b.serviceType || '-'}</td>
+ <td style={{ padding: '0.75rem' }}>{b.serviceType ? serviceLabel(b.serviceType) : '-'}</td>
  <td style={{ padding: '0.75rem' }}>
  <span style={{
  padding: '0.25rem 0.5rem',
@@ -111,6 +113,13 @@ export default function AdminBudgetsPage() {
  </select>
  </td>
  </tr>
+ <tr style={{ borderBottom: '1px solid var(--line)' }}>
+ <td colSpan={6} style={{ padding: '0 0.75rem 0.75rem', color: 'var(--mut)' }}>
+ {(b.phone || b.company) && <div>{[b.phone, b.company].filter(Boolean).join(', ')}</div>}
+ <div style={{ whiteSpace: 'pre-line', overflowWrap: 'anywhere' }}>{b.message}</div>
+ </td>
+ </tr>
+ </Fragment>
  ))
  )}
  </tbody>

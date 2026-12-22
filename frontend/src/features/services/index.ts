@@ -1,1 +1,1 @@
-export { default as ServicesCarousel } from './components/ServicesCarousel';
+export { default as ServiceCards } from './components/ServiceCards';
