@@ -2677,6 +2677,10 @@ footer {
   display: none;
 }
 
+.wa-icon {
+  display: none;
+}
+
 /* Números e selos: a partir de 640px eles já ficam lado a lado */
 @media (max-width: 639px) {
   .stats .w {
@@ -2716,6 +2720,32 @@ footer {
 }
 
 @media (max-width: 767px) {
+  /* WhatsApp: botão redondo só com o ícone, para não cobrir o conteúdo */
+  .wa {
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+  }
+
+  .wa-text {
+    display: none;
+  }
+
+  .wa-icon {
+    display: block;
+    width: 26px;
+    height: 26px;
+    fill: currentColor;
+  }
+
+  .wa-lines {
+    stroke: #25d366;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+  }
+
   /* Diferenciais: linha compacta, com o ícone à esquerda */
   .credentials {
     padding: 1.5rem 0 1rem;
