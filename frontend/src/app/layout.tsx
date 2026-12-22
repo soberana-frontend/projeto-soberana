@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { Roboto } from 'next/font/google';
 import CookieConsent from '@/components/ui/CookieConsent';
+import { SITE_URL } from '@/lib/site';
 import './globals.css';
 
 const roboto = Roboto({
@@ -11,6 +12,9 @@ const roboto = Roboto({
 });
 
 export const metadata: Metadata = {
+	metadataBase: new URL(SITE_URL),
+	openGraph: { type: 'website', locale: 'pt_BR', siteName: 'Soberana Segurança e Vigilância' },
+	twitter: { card: 'summary_large_image' },
 	title: 'Soberana Segurança e Vigilância – Águas Claras, DF',
 	description:
 		'Vigilância e segurança patrimonial no Distrito Federal. Conheça os serviços da Soberana e solicite um orçamento.',

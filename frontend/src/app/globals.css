@@ -464,6 +464,8 @@ nav .btn {
 
 .hero h1 {
   max-width: 24ch;
+  font-weight: 700;
+  letter-spacing: -0.015em;
 }
 
 h1 {
@@ -587,7 +589,7 @@ h1 em {
 
 @media (min-width: 640px) {
   .stats .w {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 0;
   }
 
@@ -1921,7 +1923,7 @@ footer {
   bottom: 1.25rem;
   right: 1.25rem;
   background: #25d366;
-  color: #fff;
+  color: #072b14;
   padding: 0.75rem 1.25rem;
   border-radius: 1.5rem;
   font-weight: 700;
@@ -2625,43 +2627,34 @@ footer {
   font-size: clamp(1rem, 0.95rem + 0.25vw, 1.05rem);
 }
 
-.inst-img {
-  width: 100%;
-  aspect-ratio: 4 / 3;
+.inst-facts {
+  margin: 0;
+  padding: 1.5rem 2rem;
   border-radius: 0.75rem;
-  background: linear-gradient(135deg, var(--surf) 0%, var(--brand) 100%);
-  position: relative;
-  overflow: hidden;
+  background: var(--brand);
+  color: #fff;
 }
 
-/* TODO: Substituir por foto real da equipe/sede via <img> ou next/image */
-.inst-img-placeholder {
-  position: absolute;
-  inset: 0;
+.inst-facts > div {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  opacity: 0.85;
-  pointer-events: none;
+  flex-direction: column-reverse;
+  padding: 1.1rem 0;
 }
 
-.inst-img::after {
-  content: '📷 Foto da equipe';
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 1rem;
-  font-weight: 600;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
-  opacity: 0.85;
-  pointer-events: none;
+.inst-facts > div + div {
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.inst-facts dt {
+  color: #e3e8fb;
+}
+
+.inst-facts dd {
+  margin: 0;
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .inst-summary {

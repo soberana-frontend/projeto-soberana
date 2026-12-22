@@ -1,3 +1,5 @@
+import { WHATSAPP_URL } from '@/lib/site';
+
 export default function Hero() {
 	return (
 		<section className="hero">
@@ -12,7 +14,7 @@ export default function Hero() {
 					<p className="lead">Vigilância patrimonial, portaria e monitoramento 24 horas, com equipes treinadas e mais de 30 anos de experiência. Discrição em cada operação.</p>
 					<div className="cta">
 						<a className="btn" href="/orcamento">Solicitar orçamento</a>
-						<a className="btn o" href="https://wa.me/55SEUNUMERO" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+						<a className="btn o" href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
 					</div>
 				</div>
 			</div>
