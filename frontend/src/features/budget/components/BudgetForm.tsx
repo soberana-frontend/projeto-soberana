@@ -3,8 +3,8 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { submitBudget, describeSubmitError } from '@/lib/api-client';
 import type { CreateBudgetDto } from '@/lib/types';
-import { WHATSAPP_URL } from '@/lib/site';
-import { SERVICE_CATALOG } from '@/features/services/service-catalog';
+import { WHATSAPP_URL, whatsappUrl } from '@/lib/site';
+import { SERVICE_CATALOG, serviceLabel } from '@/features/services/service-catalog';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -31,6 +31,20 @@ interface BudgetFormProps {
 	messagePlaceholder?: string;
 }
 
+/** The request written as the client would send it on WhatsApp. Empty fields are left out. */
+const toWhatsAppMessage = (budget: CreateBudgetDto) =>
+	[
+		'Olá! Acabei de pedir um orçamento pelo site.',
+		'',
+		`*Nome:* ${budget.name}`,
+		...(budget.company ? [`*Empresa:* ${budget.company}`] : []),
+		...(budget.serviceType ? [`*Serviço:* ${serviceLabel(budget.serviceType)}`] : []),
+		...(budget.phone ? [`*Telefone:* ${budget.phone}`] : []),
+		`*E-mail:* ${budget.email}`,
+		'',
+		budget.message,
+	].join('\n');
+
 const fieldStyle = {
 	width: '100%',
 	padding: '0.75rem',
@@ -50,6 +64,7 @@ export default function BudgetForm({
 	const [answers, setAnswers] = useState<Record<string, string>>({});
 	const [status, setStatus] = useState<SubmitStatus>('idle');
 	const [errorMessage, setErrorMessage] = useState('');
+	const [whatsappLink, setWhatsappLink] = useState(WHATSAPP_URL);
 
 	// Preselect the service when coming from a service card (/orcamento?servico=...)
 	useEffect(() => {
@@ -73,7 +88,9 @@ export default function BudgetForm({
 			const details = extraQuestions
 				.filter((question) => answers[question.id])
 				.map((question) => `${question.label}: ${answers[question.id]}`);
-			await submitBudget({ ...formData, message: [...details, formData.message].join('\n') });
+			const budget = { ...formData, message: [...details, formData.message].join('\n') };
+			await submitBudget(budget);
+			setWhatsappLink(whatsappUrl(toWhatsAppMessage(budget)));
 			setStatus('success');
 			setFormData({ ...INITIAL_FORM, serviceType: defaultService });
 			setAnswers({});
@@ -85,14 +102,20 @@ export default function BudgetForm({
 
 	if (status === 'success') {
 		return (
-			<div style={{ background: 'var(--surf)', padding: '3rem', borderRadius: '12px', textAlign: 'center' }}>
+			<div className="form-dark" style={{ background: 'var(--surf)', padding: '3rem', borderRadius: '12px', textAlign: 'center' }}>
 				<h2 style={{ color: 'var(--gold)', marginBottom: '1rem' }}>Solicitação enviada!</h2>
 				<p style={{ color: 'var(--tx)', fontSize: '1.1rem', marginBottom: '2rem' }}>
-					Recebemos sua solicitação de orçamento. Nossa equipe entrará em contato em breve.
+					Recebemos sua solicitação. Para agilizar o atendimento, envie também pelo WhatsApp: a mensagem já vai
+					pronta, é só tocar em enviar.
 				</p>
-				<a href="/" className="btn" style={{ display: 'inline-block' }}>
-					Voltar ao início
+				<a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn" style={{ display: 'inline-block' }}>
+					Enviar pelo WhatsApp
 				</a>
+				<p style={{ marginTop: '1.5rem' }}>
+					<a href="/" style={{ color: 'var(--tx)', textDecoration: 'underline' }}>
+						Voltar ao início
+					</a>
+				</p>
 			</div>
 		);
 	}
