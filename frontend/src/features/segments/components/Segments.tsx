@@ -5,6 +5,7 @@ import { slugify } from '@/lib/slug';
 import type { SegmentItem } from '@/lib/types';
 import { buildSegmentContent, segmentPath } from '../segment-content';
 import { SEGMENT_PHOTOS } from '../segment-photos';
+import SegmentSlider from './SegmentSlider';
 
 export default async function Segments() {
 	const segments: SegmentItem[] = await getSegments();
@@ -15,7 +16,7 @@ export default async function Segments() {
 				<p className="eyebrow">Para quem atuamos</p>
 				<h2>Cada ambiente, com seus próprios riscos</h2>
 				<p className="sub2">O plano de cada operação parte do local, da rotina e de quem circula por ali.</p>
-				<ul className="seg">
+				<SegmentSlider count={segments.length}>
 					{segments.map((seg) => {
 						const slug = slugify(seg.title);
 						const photo = SEGMENT_PHOTOS[slug];
@@ -49,7 +50,7 @@ export default async function Segments() {
 							</li>
 						);
 					})}
-				</ul>
+				</SegmentSlider>
 			</div>
 		</section>
 	);
