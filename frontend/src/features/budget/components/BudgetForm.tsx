@@ -3,7 +3,7 @@
 import { useEffect, useState, type ChangeEvent, type FormEvent } from 'react';
 import { submitBudget, describeSubmitError } from '@/lib/api-client';
 import type { CreateBudgetDto } from '@/lib/types';
-import { WHATSAPP_URL, whatsappUrl } from '@/lib/site';
+import { WHATSAPP_URL, whatsappUrl, whatsappWebUrl } from '@/lib/site';
 import { SERVICE_CATALOG, serviceLabel } from '@/features/services/service-catalog';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
@@ -90,7 +90,13 @@ export default function BudgetForm({
 				.map((question) => `${question.label}: ${answers[question.id]}`);
 			const budget = { ...formData, message: [...details, formData.message].join('\n') };
 			await submitBudget(budget);
-			setWhatsappLink(whatsappUrl(toWhatsAppMessage(budget)));
+			const message = toWhatsAppMessage(budget);
+			const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+			const link = isTouchDevice ? whatsappUrl(message) : whatsappWebUrl(message);
+			setWhatsappLink(link);
+			// The browser may block this; the button on the next screen opens the same link
+			const chat = window.open(link, '_blank');
+			if (chat) chat.opener = null;
 			setStatus('success');
 			setFormData({ ...INITIAL_FORM, serviceType: defaultService });
 			setAnswers({});
@@ -105,11 +111,11 @@ export default function BudgetForm({
 			<div className="form-dark" style={{ background: 'var(--surf)', padding: '3rem', borderRadius: '12px', textAlign: 'center' }}>
 				<h2 style={{ color: 'var(--gold)', marginBottom: '1rem' }}>Solicitação enviada!</h2>
 				<p style={{ color: 'var(--tx)', fontSize: '1.1rem', marginBottom: '2rem' }}>
-					Recebemos sua solicitação. Para agilizar o atendimento, envie também pelo WhatsApp: a mensagem já vai
-					pronta, é só tocar em enviar.
+					Recebemos sua solicitação. Para agilizar o atendimento, abrimos o WhatsApp com a mensagem pronta: é só
+					tocar em enviar. Se ele não abriu, use o botão abaixo.
 				</p>
 				<a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="btn" style={{ display: 'inline-block' }}>
-					Enviar pelo WhatsApp
+					Abrir o WhatsApp
 				</a>
 				<p style={{ marginTop: '1.5rem' }}>
 					<a href="/" style={{ color: 'var(--tx)', textDecoration: 'underline' }}>
