@@ -1,4 +1,5 @@
 import CtaBanner from '@/components/ui/CtaBanner';
+import ScrollToHash from '@/components/ui/ScrollToHash';
 import { Hero, Stats } from '@/features/hero';
 import { CredentialCards, SealStrip } from '@/features/credentials';
 import { ServiceCards } from '@/features/services';
@@ -50,6 +51,7 @@ export default async function Home() {
 				{SHOW_SOCIAL_ACTION && <SocialAction />}
 				<CtaBanner />
 			</main>
+			<ScrollToHash />
 		</>
 	);
 }
