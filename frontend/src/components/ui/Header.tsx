@@ -17,7 +17,7 @@ const NAV_ITEMS: NavItem[] = [
 
 const INSTITUTIONAL_LINKS: NavItem[] = [
 	{ href: '/institucional', label: 'Nossa história' },
-	{ href: '/premios', label: 'Prêmios e certificações' },
+	{ href: '/premios', label: 'Prêmios e certificados' },
 	{ href: '/parceiros', label: 'Parceiros' },
 	{ href: '/#equipe', label: 'Nossa equipe' },
 	...(SHOW_LEADERSHIP ? [{ href: '/#institucional', label: 'Liderança' }] : []),

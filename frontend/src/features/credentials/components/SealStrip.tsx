@@ -35,7 +35,7 @@ export default function SealStrip() {
 					))}
 				</ul>
 				<a className="seals-more" href="/premios">
-					Ver prêmios e certificações →
+					Ver prêmios e certificados →
 				</a>
 			</div>
 		</section>
