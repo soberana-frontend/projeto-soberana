@@ -6,6 +6,7 @@ import { logout } from '@/lib/admin-api';
 
 const NAV_ITEMS = [
 	{ href: '/admin/budgets', label: 'Orçamentos' },
+	{ href: '/admin/candidates', label: 'Candidaturas' },
 	{ href: '/admin/news', label: 'Notícias' },
 	{ href: '/admin/services', label: 'Serviços' },
 ];
@@ -21,7 +22,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
  <aside style={{ width: '250px', background: 'var(--surf)', borderRight: '1px solid var(--line)', padding: '1.5rem' }}>
  <h2 style={{ color: 'var(--gold)', marginBottom: '2rem', fontSize: '1.2rem' }}>Painel Soberana</h2>
  <nav>
- <ul style={{ listStyle: 'none', padding: 0 }}>
+ <ul style={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', listStyle: 'none', padding: 0 }}>
  {NAV_ITEMS.map((item) => (
  <li key={item.href} style={{ marginBottom: '0.5rem' }}>
  <Link
@@ -48,9 +49,9 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
  Sair do Painel
  </button>
  </aside>
- <main style={{ flex: 1, padding: '2rem', background: 'var(--bg)' }}>
+ <main style={{ flex: 1, padding: '2rem', background: 'var(--bg)', color: 'var(--tx)' }}>
  {children}
  </main>
  </div>
 	);
-}
+}

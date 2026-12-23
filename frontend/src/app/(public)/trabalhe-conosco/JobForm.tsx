@@ -3,6 +3,7 @@
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { submitJobApplication, describeSubmitError } from '@/lib/api-client';
 import { CONTACT_EMAIL } from '@/lib/site';
+import SpamTrap from '@/components/ui/SpamTrap';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -48,6 +49,7 @@ export default function JobForm() {
 	const [formData, setFormData] = useState<JobFormData>(INITIAL_FORM);
 	const [status, setStatus] = useState<SubmitStatus>('idle');
 	const [errorMessage, setErrorMessage] = useState('');
+	const [trap, setTrap] = useState('');
 
 	const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
 		const { name, value } = e.target;
@@ -66,6 +68,7 @@ export default function JobForm() {
 				phone: formData.phone,
 				position: formData.position,
 				message: formData.message || undefined,
+				...(trap && { extraReference: trap }),
 			});
 			setStatus('success');
 			setFormData(INITIAL_FORM);
@@ -91,6 +94,7 @@ export default function JobForm() {
 
 	return (
 		<form className="form-dark" onSubmit={handleSubmit} style={{ background: 'var(--surf)', padding: '2rem', borderRadius: '12px' }}>
+			<SpamTrap value={trap} onChange={setTrap} />
 			<div style={{ display: 'grid', gap: '1.5rem' }}>
 				{/* Nome completo */}
 				<div>
@@ -216,4 +220,4 @@ export default function JobForm() {
 			</div>
 		</form>
 	);
-}
+}

@@ -2,6 +2,7 @@ import { Controller, Get, Post, Put, Delete, Param, Body, UseGuards } from '@nes
 import { SegmentsService } from './segments.service.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { CreateSegmentDto, UpdateSegmentDto } from './segments.dto.js';
+import { ParseIdPipe } from '../common/parse-id.pipe.js';
 
 @Controller('segments')
 export class SegmentsController {
@@ -13,8 +14,8 @@ export class SegmentsController {
 	}
 
 	@Get(':id')
-	findOne(@Param('id') id: string) {
-		return this.segmentsService.findOne(+id);
+	findOne(@Param('id', ParseIdPipe) id: number) {
+		return this.segmentsService.findOne(id);
 	}
 
 	@UseGuards(JwtAuthGuard)
@@ -25,13 +26,13 @@ export class SegmentsController {
 
 	@UseGuards(JwtAuthGuard)
 	@Put(':id')
-	update(@Param('id') id: string, @Body() data: UpdateSegmentDto) {
-		return this.segmentsService.update(+id, data);
+	update(@Param('id', ParseIdPipe) id: number, @Body() data: UpdateSegmentDto) {
+		return this.segmentsService.update(id, data);
 	}
 
 	@UseGuards(JwtAuthGuard)
 	@Delete(':id')
-	remove(@Param('id') id: string) {
-		return this.segmentsService.remove(+id);
+	remove(@Param('id', ParseIdPipe) id: number) {
+		return this.segmentsService.remove(id);
 	}
-}
+}

@@ -35,6 +35,8 @@ export interface CreateBudgetDto {
   company?: string;
   serviceType?: string;
   message: string;
+  /** Spam trap: sent only when a robot fills the hidden field. */
+  extraReference?: string;
 }
 
 export interface BudgetRequest extends CreateBudgetDto {
@@ -50,6 +52,8 @@ export interface CreateJobApplicationDto {
   phone: string;
   position: string;
   message?: string;
+  /** Spam trap: sent only when a robot fills the hidden field. */
+  extraReference?: string;
 }
 
 export interface JobApplication extends CreateJobApplicationDto {

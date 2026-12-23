@@ -5,6 +5,7 @@ import { submitBudget, describeSubmitError } from '@/lib/api-client';
 import type { CreateBudgetDto } from '@/lib/types';
 import { WHATSAPP_URL, whatsappUrl, whatsappWebUrl } from '@/lib/site';
 import { SERVICE_CATALOG, serviceLabel } from '@/features/services/service-catalog';
+import SpamTrap from '@/components/ui/SpamTrap';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -65,6 +66,7 @@ export default function BudgetForm({
 	const [status, setStatus] = useState<SubmitStatus>('idle');
 	const [errorMessage, setErrorMessage] = useState('');
 	const [whatsappLink, setWhatsappLink] = useState(WHATSAPP_URL);
+	const [trap, setTrap] = useState('');
 
 	// Preselect the service when coming from a service card (/orcamento?servico=...)
 	useEffect(() => {
@@ -89,7 +91,7 @@ export default function BudgetForm({
 				.filter((question) => answers[question.id])
 				.map((question) => `${question.label}: ${answers[question.id]}`);
 			const budget = { ...formData, message: [...details, formData.message].join('\n') };
-			await submitBudget(budget);
+			await submitBudget(trap ? { ...budget, extraReference: trap } : budget);
 			const message = toWhatsAppMessage(budget);
 			const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
 			const link = isTouchDevice ? whatsappUrl(message) : whatsappWebUrl(message);
@@ -128,6 +130,7 @@ export default function BudgetForm({
 
 	return (
 		<form className="form-dark" onSubmit={handleSubmit} style={{ background: 'var(--surf)', padding: '2rem', borderRadius: '12px' }}>
+			<SpamTrap value={trap} onChange={setTrap} />
 			<div style={{ display: 'grid', gap: '1.5rem' }}>
 				<div>
 					<label htmlFor="name" style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--tx)', fontWeight: '500' }}>
@@ -341,4 +344,4 @@ export default function BudgetForm({
 			</div>
 		</form>
 	);
-}
+}
