@@ -53,10 +53,7 @@ export default function Header() {
 	const toggleMenu = () => setMenuOpen((prev) => !prev);
 
 	const handleNavClick = (e: React.MouseEvent<HTMLElement>) => {
-		const link = (e.target as HTMLElement).closest('a');
-		if (link && link.getAttribute('href')?.startsWith('#')) {
-			setMenuOpen(false);
-		}
+		if ((e.target as HTMLElement).closest('a')) setMenuOpen(false);
 	};
 
 	// Dropdown "Institucional" abre ao passar o mouse (desktop)
