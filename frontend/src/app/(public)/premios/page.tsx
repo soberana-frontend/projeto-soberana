@@ -28,7 +28,6 @@ const AWARDS: AwardItem[] = [
 ];
 
 const CERTIFICATIONS: CertificationItem[] = [
-	{ name: 'ISO 9001', desc: 'Certificação internacional de gestão da qualidade.' },
 	{ name: 'FENAVIST 2006', desc: 'Certificado da Federação Nacional das Empresas de Segurança Privada.' },
 	{ name: 'FENAVIST 2011', desc: 'Renovação do certificado FENAVIST, reafirmando conformidade setorial.' },
 	{ name: 'Maiores Empresas 2011', desc: 'Reconhecimento entre as maiores empresas do segmento no DF.' },

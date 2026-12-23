@@ -1,12 +1,9 @@
 import { WHATSAPP_URL } from '@/lib/site';
+import HeroSlides from './HeroSlides';
 
 export default function Hero() {
 	return (
 		<section className="hero">
-			{/* Demo video. The brand gradient on .hero shows while it loads. */}
-			<video className="hero-video" autoPlay loop muted playsInline>
-				<source src="/hero-video.mp4" type="video/mp4" />
-			</video>
 			<div className="w">
 				<div>
 					<p className="eyebrow">Segurança privada no Distrito Federal</p>
@@ -18,6 +15,7 @@ export default function Hero() {
 					</div>
 				</div>
 			</div>
+			<HeroSlides />
 		</section>
 	);
 }

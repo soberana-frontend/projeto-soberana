@@ -1,6 +1,7 @@
 import { connection } from 'next/server';
 import Logo from './Logo';
 import { SHOW_NEWS } from '@/lib/content-flags';
+import { CONTACT_EMAIL } from '@/lib/site';
 
 interface FooterLink {
 	href: string;
@@ -29,12 +30,8 @@ const INSTITUTIONAL_LINKS: FooterLink[] = [
 	{ href: '/trabalhe-conosco', label: 'Trabalhe conosco' },
 ];
 
-const SOCIAL_LINKS: SocialLink[] = [
-	{ href: 'https://facebook.com/soberana', label: 'f', ariaLabel: 'Facebook' },
-	{ href: 'https://instagram.com/soberana', label: 'ig', ariaLabel: 'Instagram' },
-	{ href: 'https://linkedin.com/company/soberana', label: 'in', ariaLabel: 'LinkedIn' },
-	{ href: 'https://youtube.com/@soberana', label: 'yt', ariaLabel: 'YouTube' },
-];
+// Add only profiles confirmed by the company, e.g. { href: 'https://instagram.com/...', label: 'ig', ariaLabel: 'Instagram' }
+const SOCIAL_LINKS: SocialLink[] = [];
 
 export default async function Footer() {
 	await connection();
@@ -48,19 +45,21 @@ export default async function Footer() {
 						<a className="logo" href="/" aria-label="Soberana – início">
 							<Logo variant="white" />
 						</a>
-						<div className="so">
-							{SOCIAL_LINKS.map((link) => (
-								<a
-									key={link.ariaLabel}
-									href={link.href}
-									target="_blank"
-									rel="noopener noreferrer"
-									aria-label={link.ariaLabel}
-								>
-									{link.label}
-								</a>
-							))}
-						</div>
+						{SOCIAL_LINKS.length > 0 && (
+							<div className="so">
+								{SOCIAL_LINKS.map((link) => (
+									<a
+										key={link.ariaLabel}
+										href={link.href}
+										target="_blank"
+										rel="noopener noreferrer"
+										aria-label={link.ariaLabel}
+									>
+										{link.label}
+									</a>
+								))}
+							</div>
+						)}
 					</div>
 					<div>
 						<h3>Acesso rápido</h3>
@@ -94,7 +93,7 @@ export default async function Footer() {
 							Águas Claras – DF<br />
 							CEP 71989-300<br />
 							Tel.: <a href="tel:+556133996013">(61) 3399-6013</a><br />
-							<a href="mailto:contato@soberanaseguranca.com.br">contato@soberanaseguranca.com.br</a>
+							<a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
 						</p>
 					</div>
 				</div>
