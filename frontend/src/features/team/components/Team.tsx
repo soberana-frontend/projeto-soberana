@@ -5,6 +5,13 @@ const CHECKLIST: string[] = [
 	'Supervisão em campo e registro de cada ocorrência',
 ];
 
+// Fills the side of the section until there is a real photo of the team
+const STEPS = [
+	{ title: 'Avaliação do local', text: 'Levantamos os riscos antes de definir a equipe e os postos.' },
+	{ title: 'Equipe no posto', text: 'Vigilantes uniformizados, identificados e com rádio.' },
+	{ title: 'Acompanhamento', text: 'Supervisão em campo e registro de cada ocorrência.' },
+];
+
 export default function Team() {
 	return (
 		<section id="equipe">
@@ -19,6 +26,14 @@ export default function Team() {
 					</ul>
 					<a className="btn" href="#contato">Falar com a equipe</a>
 				</div>
+				<ol className="team-steps">
+					{STEPS.map((step) => (
+						<li key={step.title}>
+							<strong>{step.title}</strong>
+							<span>{step.text}</span>
+						</li>
+					))}
+				</ol>
 			</div>
 		</section>
 	);

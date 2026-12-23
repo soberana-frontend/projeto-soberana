@@ -1,9 +1,16 @@
 import type { Metadata } from 'next';
+import Image, { type StaticImageData } from 'next/image';
 import PageHero from '@/components/ui/PageHero';
+import fenavist2011 from '@/assets/images/certificates/fenavist-2011.jpg';
+import sindesp2006 from '@/assets/images/certificates/sindesp-2006.jpg';
+import maioresDf2012 from '@/assets/images/certificates/maiores-df-2012.jpg';
+import maioresDf2011 from '@/assets/images/certificates/maiores-df-2011.jpg';
+import professoresFrances2009 from '@/assets/images/certificates/professores-frances-2009.jpg';
+import transito2002 from '@/assets/images/certificates/transito-2002.jpg';
 
 export const metadata: Metadata = {
-	title: 'Prêmios e Certificações – Soberana Segurança e Vigilância',
-	description: 'Conheça os prêmios, certificações e reconhecimentos da Soberana Segurança e Vigilância ao longo de sua trajetória.',
+	title: 'Prêmios e certificados – Soberana Segurança e Vigilância',
+	description: 'Conheça os prêmios, certificados e reconhecimentos da Soberana Segurança e Vigilância ao longo de sua trajetória.',
 };
 
 interface AwardItem {
@@ -11,9 +18,9 @@ interface AwardItem {
 	desc: string;
 }
 
-interface CertificationItem {
-	name: string;
-	desc: string;
+interface CertificateItem extends AwardItem {
+	year: string;
+	photo: StaticImageData;
 }
 
 const AWARDS: AwardItem[] = [
@@ -27,47 +34,86 @@ const AWARDS: AwardItem[] = [
 	},
 ];
 
-const CERTIFICATIONS: CertificationItem[] = [
-	{ name: 'FENAVIST 2006', desc: 'Certificado da Federação Nacional das Empresas de Segurança Privada.' },
-	{ name: 'FENAVIST 2011', desc: 'Renovação do certificado FENAVIST, reafirmando conformidade setorial.' },
-	{ name: 'Maiores Empresas 2011', desc: 'Reconhecimento entre as maiores empresas do segmento no DF.' },
-	{ name: 'Maiores Empresas 2012', desc: 'Bicampeã no ranking das maiores empresas de segurança do DF.' },
-	{ name: 'Congresso de Trânsito', desc: 'Certificado de participação e contribuição no Congresso de Trânsito.' },
-	{ name: 'Congresso Francês', desc: 'Certificado de participação em congresso internacional de segurança.' },
+// Each text says only what is written on the document. Scans come from the company's previous site.
+const CERTIFICATES: CertificateItem[] = [
+	{
+		year: '2011',
+		title: 'Prêmio Mérito em Serviço, categoria Prata',
+		desc: 'Concedido pela Fenavist por quinze anos de atividade em segurança privada sob o mesmo CNPJ.',
+		photo: fenavist2011,
+	},
+	{
+		year: '2006',
+		title: 'Certificado de reconhecimento do Sindesp-DF',
+		desc: 'Pela colaboração como empresa filiada ao sindicato, com registro de 1998.',
+		photo: sindesp2006,
+	},
+	{
+		year: '2012',
+		title: 'Maiores do DF',
+		desc: 'Reconhecida pelo Jornal de Brasília como uma das mais importantes contribuintes de ICMS/ISS do Distrito Federal.',
+		photo: maioresDf2012,
+	},
+	{
+		year: '2011',
+		title: 'Maiores do DF, apoiadora',
+		desc: 'Apoiou o evento que homenageia os mais importantes contribuintes do Distrito Federal.',
+		photo: maioresDf2011,
+	},
+	{
+		year: '2009',
+		title: 'XVII Congresso Brasileiro dos Professores de Francês',
+		desc: 'Participou do evento, realizado no Centro de Convenções Ulysses Guimarães e na Universidade de Brasília.',
+		photo: professoresFrances2009,
+	},
+	{
+		year: '2002',
+		title: '1º Congresso Brasileiro de Municipalização do Trânsito',
+		desc: 'Participou do evento. Certificado emitido por comissão especial da Câmara dos Deputados.',
+		photo: transito2002,
+	},
 ];
 
 export default function PremiosPage() {
 	return (
 		<>
-			<PageHero eyebrow="Reconhecimento" title="Prêmios e certificações" />
-			<main className="page-narrow page-narrow-wide">
-				<p style={{ color: 'var(--mut)', fontSize: '1.1rem', lineHeight: 1.7 }}>
-					Ao longo de mais de 30 anos de atuação, a Soberana conquistou prêmios e certificações que atestam
-					seu compromisso com qualidade, conformidade e excelência operacional.
+			<PageHero eyebrow="Reconhecimento" title="Prêmios e certificados" />
+			<main className="page-narrow page-narrow-cards">
+				<p className="page-intro">
+					Prêmios, certificados e participações que marcam a trajetória da Soberana desde 1996.
 				</p>
 
-				<section style={{ marginTop: '3rem' }}>
-					<h2 style={{ color: 'var(--heading)', marginBottom: '1.5rem' }}>Prêmios</h2>
-					<div style={{ display: 'grid', gap: '1.5rem' }}>
-						{AWARDS.map((a) => (
-							<div key={a.title} className="form-dark" style={{ background: 'var(--surf)', padding: '2rem', borderRadius: '8px', borderLeft: '4px solid var(--gold)' }}>
-								<h3 style={{ color: 'var(--acc)', marginBottom: '0.5rem', fontSize: '1.2rem' }}>{a.title}</h3>
-								<p style={{ color: 'var(--tx)', lineHeight: 1.7 }}>{a.desc}</p>
-							</div>
+				<section className="page-block">
+					<h2>Prêmios</h2>
+					<ul className="info-grid info-grid-2">
+						{AWARDS.map((award) => (
+							<li key={award.title} className="info-card">
+								<h3>{award.title}</h3>
+								<p>{award.desc}</p>
+							</li>
 						))}
-					</div>
+					</ul>
 				</section>
 
-				<section style={{ marginTop: '3rem' }}>
-					<h2 style={{ color: 'var(--heading)', marginBottom: '1.5rem' }}>Certificações</h2>
-					<div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1rem' }}>
-						{CERTIFICATIONS.map((c) => (
-							<div key={c.name} className="form-dark" style={{ background: 'var(--surf)', padding: '1.5rem', borderRadius: '8px' }}>
-								<h3 style={{ color: 'var(--acc)', marginBottom: '0.5rem' }}>{c.name}</h3>
-								<p style={{ color: 'var(--mut)', lineHeight: 1.6, fontSize: '0.95rem' }}>{c.desc}</p>
-							</div>
+				<section className="page-block">
+					<h2>Certificados</h2>
+					<ul className="info-grid info-grid-3">
+						{CERTIFICATES.map((item) => (
+							<li key={`${item.title}-${item.year}`} className="info-card">
+								<a className="cert-photo" href={item.photo.src} target="_blank" rel="noopener noreferrer">
+									<Image
+										src={item.photo}
+										alt={`Ampliar o certificado: ${item.title}, ${item.year}`}
+										fill
+										sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 100vw"
+									/>
+								</a>
+								<h3>{item.title}</h3>
+								<p className="info-sub">{item.year}</p>
+								<p>{item.desc}</p>
+							</li>
 						))}
-					</div>
+					</ul>
 				</section>
 			</main>
 		</>
