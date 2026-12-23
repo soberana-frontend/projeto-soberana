@@ -24,8 +24,8 @@ const VALUES: ValueItem[] = [
 
 const FACTS = [
 	{ value: '1996', label: 'ano de fundação' },
-	{ value: '3.200', label: 'colaboradores' },
-	{ value: '1.500', label: 'postos de trabalho' },
+	{ value: '3.200', label: 'profissionais em 30 anos' },
+	{ value: '1.500', label: 'postos atendidos em 30 anos' },
 ];
 
 export default function InstitucionalPage() {
@@ -42,8 +42,9 @@ export default function InstitucionalPage() {
 							<p>
 								A Soberana Segurança e Vigilância foi fundada em <strong>30 de janeiro de 1996</strong> pelo empresário
 								Irenaldo Pereira Lima. Iniciou suas operações com uma equipe de 30 profissionais, focada inicialmente
-								em segurança para eventos. Ao longo de três décadas, a empresa cresceu de forma consistente e hoje conta
-								com <strong>3.200 colaboradores</strong>, sede própria em Águas Claras – DF e uma estrutura ampla
+								em segurança para eventos. Ao longo de três décadas, <strong>3.200
+								profissionais</strong> já trabalharam na empresa, que cresceu de forma consistente e hoje conta com
+								sede própria em Águas Claras – DF e uma estrutura ampla
 								equipada com sistema moderno de gestão da qualidade.
 							</p>
 						</div>

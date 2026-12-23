@@ -11,6 +11,8 @@ const PAGES = [
 	'/premios',
 	'/parceiros',
 	'/trabalhe-conosco',
+	'/ouvidoria',
+	'/etica',
 	'/lgpd',
 ];
 
