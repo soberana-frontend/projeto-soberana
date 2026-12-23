@@ -1,15 +1,22 @@
 import { Injectable } from '@nestjs/common';
 import { CreateBudgetDto } from './budget.dto.js';
+import { BudgetNotifier } from './budget-notifier.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 
 @Injectable()
 export class BudgetService {
-	constructor(private readonly prisma: PrismaService) {}
+	constructor(
+		private readonly prisma: PrismaService,
+		private readonly notifier: BudgetNotifier,
+	) {}
 
-	create(dto: CreateBudgetDto) {
-		return this.prisma.budget.create({
+	async create(dto: CreateBudgetDto) {
+		const budget = await this.prisma.budget.create({
 			data: { ...dto, status: 'new' },
 		});
+		// Awaited because the serverless function may stop as soon as the response is sent
+		await this.notifier.notify(budget.id, dto);
+		return budget;
 	}
 
 	findAll(take = 20, skip = 0) {
