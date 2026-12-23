@@ -2,6 +2,7 @@
 
 import { useState, type ChangeEvent, type FormEvent } from 'react';
 import { submitJobApplication, describeSubmitError } from '@/lib/api-client';
+import { CONTACT_EMAIL } from '@/lib/site';
 
 type SubmitStatus = 'idle' | 'submitting' | 'success' | 'error';
 
@@ -164,8 +165,8 @@ export default function JobForm() {
 				{/* Currículo: o envio de arquivo precisa de um serviço de armazenamento (ainda não configurado) */}
 				<p style={{ color: 'var(--mut)', fontSize: '0.95rem', lineHeight: 1.6 }}>
 					Se quiser, envie também o seu currículo para{' '}
-					<a href="mailto:contato@soberanaseguranca.com.br" style={{ color: 'var(--acc)', textDecoration: 'underline' }}>
-						contato@soberanaseguranca.com.br
+					<a href={`mailto:${CONTACT_EMAIL}`} style={{ color: 'var(--acc)', textDecoration: 'underline' }}>
+						{CONTACT_EMAIL}
 					</a>
 					, com o seu nome no assunto.
 				</p>

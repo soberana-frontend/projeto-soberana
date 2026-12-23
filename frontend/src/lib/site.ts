@@ -4,6 +4,8 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'https://soberana-v
 export const PHONE_DISPLAY = '(61) 3399-6013';
 export const PHONE_E164 = '+556133996013';
 
+export const CONTACT_EMAIL = 'gruposoberanadf@gmail.com';
+
 /** Link that opens a WhatsApp chat with the company, with the message already written. */
 export const whatsappUrl = (message: string) => `https://wa.me/5561999887543?text=${encodeURIComponent(message)}`;
 

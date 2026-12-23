@@ -7,7 +7,7 @@ import { Team, Leadership } from '@/features/team';
 import { News } from '@/features/news';
 import { SocialAction } from '@/features/social';
 import { getServices } from '@/lib/content';
-import { PHONE_E164, SITE_URL } from '@/lib/site';
+import { CONTACT_EMAIL, PHONE_E164, SITE_URL } from '@/lib/site';
 import { SHOW_LEADERSHIP, SHOW_NEWS, SHOW_SOCIAL_ACTION } from '@/lib/content-flags';
 
 // Company data for search engines (schema.org)
@@ -18,7 +18,7 @@ const COMPANY_JSON_LD = {
 	url: SITE_URL,
 	image: `${SITE_URL}/opengraph-image.png`,
 	telephone: PHONE_E164,
-	email: 'contato@soberanaseguranca.com.br',
+	email: CONTACT_EMAIL,
 	foundingDate: '1996-01-30',
 	areaServed: 'Distrito Federal',
 	address: {

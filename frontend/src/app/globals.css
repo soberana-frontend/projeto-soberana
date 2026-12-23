@@ -399,7 +399,7 @@ nav .btn {
   padding: 0 0 clamp(2rem, 5vw, 4rem);
   position: relative;
   isolation: isolate;
-  /* Capa da marca: aparece enquanto o vídeo carrega */
+  /* Capa da marca: aparece enquanto a foto carrega */
   background:
     radial-gradient(ellipse 60% 70% at 85% 30%, rgba(92, 200, 255, 0.18), transparent 70%),
     linear-gradient(160deg, #141a47 0%, #1a2345 45%, #2b3a91 100%);
@@ -409,15 +409,88 @@ nav .btn {
   align-items: flex-start;
 }
 
-.hero-video {
-  display: block;
+/* Fotos da abertura: uma por cima da outra, só a atual aparece */
+.hero-photos {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  inset: 0;
   z-index: -2;
+}
+
+.hero-photos img {
+  object-fit: cover;
+  opacity: 0;
+}
+
+.hero-photos .on {
+  opacity: 1;
+}
+
+/* Nome do serviço ou público da foto atual, com o botão de pausar */
+.hero-now {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 16px;
+  right: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hero-now button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  background: rgba(26, 35, 69, 0.7);
+  color: #fff;
+  cursor: pointer;
+}
+
+.hero-now svg {
+  width: 20px;
+  height: 20px;
+  fill: currentColor;
+}
+
+.hero-now a {
+  padding-left: 0.75rem;
+  border-left: 3px solid var(--gold);
+  color: #fff;
+  line-height: 1.35;
+  text-decoration: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.hero-now strong,
+.hero-now span {
+  display: block;
+}
+
+.hero-now span {
+  color: #e1e6f8;
+  font-size: 0.9375rem;
+}
+
+.hero-now a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero-now button:focus-visible,
+.hero-now a:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-photos img {
+    transition: opacity 0.9s ease;
+  }
 }
 
 .hero::after {
@@ -527,13 +600,25 @@ h1 em {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-video {
-    display: none;
+/* Mais espaço embaixo, para o nome da foto não encostar nos botões */
+.hero:has(.hero-now) {
+  padding-bottom: 6rem;
+}
+
+@media (max-width: 1023px) {
+  .hero::after {
+    background: linear-gradient(180deg, rgba(26, 35, 69, 0.82) 0%, rgba(26, 35, 69, 0.74) 70%, rgba(26, 35, 69, 0.6) 100%);
+  }
+}
+
+/* Computador: a foto fica à direita e se mistura ao azul, longe do texto */
+@media (min-width: 1024px) {
+  .hero-photos {
+    left: 35%;
   }
 
-  .hero {
-    background: #1a2345;
+  .hero::after {
+    background: linear-gradient(90deg, #1a2345 35%, rgba(26, 35, 69, 0.72) 52%, rgba(26, 35, 69, 0.15) 80%);
   }
 }
 

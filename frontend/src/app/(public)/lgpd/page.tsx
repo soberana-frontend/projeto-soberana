@@ -1,13 +1,12 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import PageHero from '@/components/ui/PageHero';
+import { CONTACT_EMAIL } from '@/lib/site';
 
 export const metadata: Metadata = {
 	title: 'Proteção de dados (LGPD) – Soberana Segurança e Vigilância',
 	description: 'Como a Soberana Segurança e Vigilância trata e protege os dados pessoais enviados pelo site, de acordo com a LGPD.',
 };
-
-const CONTACT_EMAIL = 'contato@soberanaseguranca.com.br';
 
 interface Section {
 	title: string;
