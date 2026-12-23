@@ -10,12 +10,16 @@ export class BudgetService {
 		private readonly notifier: BudgetNotifier,
 	) {}
 
-	async create(dto: CreateBudgetDto) {
+	async create({ extraReference, ...data }: CreateBudgetDto) {
+		// Only a robot fills the hidden field: answer as usual, keep nothing
+		if (extraReference) {
+			return { id: 0, ...data, status: 'new', createdAt: new Date() };
+		}
 		const budget = await this.prisma.budget.create({
-			data: { ...dto, status: 'new' },
+			data: { ...data, status: 'new' },
 		});
 		// Awaited because the serverless function may stop as soon as the response is sent
-		await this.notifier.notify(budget.id, dto);
+		await this.notifier.notify(budget.id, data);
 		return budget;
 	}
 
@@ -34,5 +38,9 @@ export class BudgetService {
 			where: { id },
 			data: { status },
 		});
+	}
+
+	remove(id: number) {
+		return this.prisma.budget.delete({ where: { id } });
 	}
 }

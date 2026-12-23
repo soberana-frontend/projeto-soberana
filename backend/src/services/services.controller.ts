@@ -2,6 +2,7 @@ import { Controller, Get, Post, Put, Delete, Param, Body, Query, UseGuards } fro
 import { ServicesService } from './services.service.js';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard.js';
 import { CreateServiceDto, UpdateServiceDto } from './services.dto.js';
+import { ParseIdPipe } from '../common/parse-id.pipe.js';
 
 @Controller('services')
 export class ServicesController {
@@ -13,14 +14,14 @@ export class ServicesController {
 		@Query('skip') skip?: string,
 	) {
 		return this.servicesService.findAll(
-			take ? parseInt(take, 10) : undefined,
-			skip ? parseInt(skip, 10) : undefined,
+			parseInt(take ?? '', 10) || undefined,
+			parseInt(skip ?? '', 10) || undefined,
 		);
 	}
 
 	@Get(':id')
-	findOne(@Param('id') id: string) {
-		return this.servicesService.findOne(+id);
+	findOne(@Param('id', ParseIdPipe) id: number) {
+		return this.servicesService.findOne(id);
 	}
 
 	@UseGuards(JwtAuthGuard)
@@ -31,13 +32,13 @@ export class ServicesController {
 
 	@UseGuards(JwtAuthGuard)
 	@Put(':id')
-	update(@Param('id') id: string, @Body() data: UpdateServiceDto) {
-		return this.servicesService.update(+id, data);
+	update(@Param('id', ParseIdPipe) id: number, @Body() data: UpdateServiceDto) {
+		return this.servicesService.update(id, data);
 	}
 
 	@UseGuards(JwtAuthGuard)
 	@Delete(':id')
-	remove(@Param('id') id: string) {
-		return this.servicesService.remove(+id);
+	remove(@Param('id', ParseIdPipe) id: number) {
+		return this.servicesService.remove(id);
 	}
-}
+}

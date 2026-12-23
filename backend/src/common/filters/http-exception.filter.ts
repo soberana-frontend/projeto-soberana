@@ -34,6 +34,15 @@ export class AllExceptionsFilter implements ExceptionFilter {
 			return;
 		}
 
+		// Prisma: o registro a alterar ou apagar não existe
+		if ((exception as { code?: string })?.code === 'P2025') {
+			response.status(HttpStatus.NOT_FOUND).json({
+				statusCode: HttpStatus.NOT_FOUND,
+				message: 'Registro não encontrado',
+			});
+			return;
+		}
+
 		// Exceções não-HTTP (erros inesperados)
 		const status = HttpStatus.INTERNAL_SERVER_ERROR;
 
@@ -52,4 +61,4 @@ export class AllExceptionsFilter implements ExceptionFilter {
 			});
 		}
 	}
-}
+}

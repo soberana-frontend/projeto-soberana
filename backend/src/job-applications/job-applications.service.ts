@@ -6,9 +6,13 @@ import { PrismaService } from '../prisma/prisma.service.js';
 export class JobApplicationsService {
 	constructor(private readonly prisma: PrismaService) {}
 
-	create(dto: CreateJobApplicationDto) {
+	async create({ extraReference, ...data }: CreateJobApplicationDto) {
+		// Only a robot fills the hidden field: answer as usual, keep nothing
+		if (extraReference) {
+			return { id: 0, ...data, status: 'new', createdAt: new Date() };
+		}
 		return this.prisma.jobApplication.create({
-			data: { ...dto, status: 'new' },
+			data: { ...data, status: 'new' },
 		});
 	}
 
@@ -27,5 +31,9 @@ export class JobApplicationsService {
 			where: { id },
 			data: { status },
 		});
+	}
+
+	remove(id: number) {
+		return this.prisma.jobApplication.delete({ where: { id } });
 	}
 }

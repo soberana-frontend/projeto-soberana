@@ -2,6 +2,7 @@
 
 import { Fragment, useEffect, useState } from 'react';
 import { adminFetch } from '@/lib/admin-api';
+import { confirmAndDelete } from '@/lib/admin-delete';
 import { serviceLabel } from '@/features/services/service-catalog';
 
 interface Budget {
@@ -55,6 +56,12 @@ export default function AdminBudgetsPage() {
  } catch (err) {
  console.error(err);
  }
+	};
+
+	const remove = async (budget: Budget) => {
+		if (await confirmAndDelete(`/budget/${budget.id}`, budget.name)) {
+			setBudgets(prev => prev.filter(b => b.id !== budget.id));
+		}
 	};
 
 	useEffect(() => {
@@ -111,6 +118,13 @@ export default function AdminBudgetsPage() {
  <option value="contacted">Em Atendimento</option>
  <option value="closed">Concluído</option>
  </select>
+										<button
+											type="button"
+											onClick={() => remove(b)}
+											style={{ marginLeft: '0.5rem', padding: '0.25rem 0.5rem', borderRadius: '4px', background: 'transparent', color: '#ef4444', border: '1px solid #ef4444', cursor: 'pointer' }}
+										>
+											Excluir
+										</button>
  </td>
  </tr>
  <tr style={{ borderBottom: '1px solid var(--line)' }}>
@@ -127,4 +141,4 @@ export default function AdminBudgetsPage() {
  </div>
  </div>
 	);
-}
+}

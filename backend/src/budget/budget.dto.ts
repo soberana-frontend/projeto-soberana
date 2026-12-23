@@ -28,4 +28,10 @@ export class CreateBudgetDto {
 	@IsNotEmpty()
 	@MaxLength(2000)
 	message: string;
+
+	/** Hidden form field that people never see; see the service. */
+	@IsOptional()
+	@IsString()
+	@MaxLength(200)
+	extraReference?: string;
 }
